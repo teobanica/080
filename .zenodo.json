@@ -1,0 +1,29 @@
+{
+  "title": "Lost in liberation III: the mysterious uniform law",
+  "description": "<p>Preprint (42 pages, PDF and LaTeX source) with companion Python programs.</p><p>Why do the classical and free cumulants of the uniform law differ by a factorial? The factor counts cyclic orders. Passing from ordinary permutations to noncrossing permutations gives a correspondence whose only fixed points among laws with all moments are the uniform laws on bounded intervals, including point masses.</p><p>The mean-one exponential law goes to the Marchenko-Pastur law for ordinary permutations and to the arcsine law for signed permutations. An independent uniform factor relates the two images.</p><p>For the uniform law, the contributions cancel separately at every positive genus. At the highest genus we recover Miki's identity for Bernoulli numbers. We also obtain a counting criterion for irregular primes, realize zeta values as free cumulants and show how adding one independent uniform variable can restore positivity.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "ChatGPT 6.3"
+    }
+  ],
+  "keywords": [
+    "free probability",
+    "combinatorial probability",
+    "uniform distribution",
+    "free cumulants",
+    "noncrossing permutations",
+    "signed permutations",
+    "arcsine distribution",
+    "Bernoulli numbers",
+    "Miki's identity",
+    "Riemann zeta function"
+  ]
+}
+
