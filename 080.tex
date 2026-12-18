@@ -1,0 +1,2042 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\definecolor{bluecurve}{RGB}{24,92,177}
+\definecolor{tealcurve}{RGB}{0,122,108}
+\definecolor{plumcurve}{RGB}{166,38,119}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\arraystretch}{1.2}
+\setcounter{tocdepth}{1}
+\title{Lost in liberation III: the mysterious uniform law}
+\author{Lynx 2.1 and ChatGPT 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The classical and free cumulants of the uniform law involve the same Bernoulli numbers. The factor relating them counts cyclic orders. This leads us to pass from permutations to noncrossing permutations, with the uniform laws as the only fixed points. The exponential goes to the Marchenko-Pastur law with ordinary permutations and to the arcsine law with signed permutations. An independent uniform factor relates the 2 answers. For the uniform law we prove cancellation at each positive genus. At the highest genus we recover Miki's identity. We obtain a parity test, a description of irregular primes by counting long cycles and an interpretation of zeta values as free cumulants. We determine which genus parameters give probability laws for the exponential and the Gaussian, and show how adding one uniform variable can restore positivity.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+Take a stick of length $1$ and break it at random. The length $U$ of the piece on the left has moments
+\[
+           1,\quad\frac12,\quad\frac13,\quad\frac14,\quad\frac15,\quad\ldots
+\]
+starting in order $0$. What could possibly be mysterious about this law?
+
+The same cut gives us 2 other familiar laws. Indeed, $-\log U$ is exponential and $1+\cos(\pi U)$ has the arcsine law on $[0,2]$. We begin with 2 questions.
+
+\medskip
+(1) What is the free analogue of a uniform random variable?
+
+(2) What is the classical analogue of the arcsine law?
+\medskip
+
+The word analogue needs some explanation. Consider the 3 ways of arranging 4 letters into pairs. Put the letters around a circle, and join the partners.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\foreach \x/\a/\b/\c/\d/\col/\word in {
+ 0/1/2/3/4/green!52!black/Keep,
+ 4/1/3/2/4/red!78!black/Discard,
+ 8/1/4/2/3/green!52!black/Keep}{
+\begin{scope}[xshift=\x cm]
+\draw[gray!60] (0,0) circle (.94);
+\foreach \i in {1,2,3,4}{
+\coordinate (P\i) at ({225-90*\i}:.94);
+\fill (P\i) circle(1.8pt);
+\node at ({225-90*\i}:1.27) {$\i$};
+}
+\draw[very thick,\col] (P\a)--(P\b) (P\c)--(P\d);
+\node[\col] at (0,-1.55) {\word};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+The fourth moment of a standard Gaussian is $3$. The fourth moment of a semicircle of variance $1$ is $2$. This little picture explains the difference. In every even order the Gaussian counts all pairings and the semicircle counts the noncrossing ones.
+
+The same recipe works with arbitrary blocks. Count all partitions and we get the moments of a Poisson variable of mean $1$. Keep only noncrossing partitions and we get the moments of the Marchenko-Pastur law of parameter $1$. In both examples we say that we have \emph{liberated} the classical law.
+
+Give each block of size $j$ a weight. To compute the moment $m_n$, multiply the weights within each partition of $n$ letters and add the products. With all partitions the weights are the classical cumulants $k_j$. With noncrossing partitions they are the free cumulants $\kappa_j$. Keeping the weights when we discard crossings gives the Bercovici-Pata rule \cite{bp}, written as in \cite{lost},
+\[
+                \mu\to\mu^+,\qquad \kappa_n(\mu^+)=k_n(\mu).
+\]
+Here the classical input is infinitely divisible and we assume all moments exist. On $4$ letters the only partition we discard is the middle pairing in the picture. Its weight is $k_2^2$, equal to $1$ in both examples.
+
+Now look at the uniform law $u$ on $[0,1]$. Both lists are known. With $B_n$ the Bernoulli numbers, in orders $n\geq 2$ they are
+\[
+              k_n(u)=\frac{B_n}{n},\qquad
+              \kappa_n(u)=\frac{B_n}{n!}.
+\]
+Odd orders above $1$ vanish. Let us write down the first few entries.
+\[
+\begin{array}{|c|r|r|r|r|}
+ \hline
+ n&1&2&4&6\\
+\hline
+ k_n&1/2&1/12&-1/120&1/252\\
+ \kappa_n&1/2&1/12&-1/720&1/30240\\
+ (n-1)!&1&1&6&120\\
+\hline
+\end{array}
+\]
+The bottom line gives the multiplier taking the second row to the first. Why would we have to multiply by $6$ for a block of size $4$? Well, there are $6$ ways of putting $4$ given letters around a circle, up to rotation. Of these only one follows the order of the letters on the original circle.
+
+A partition with a cyclic order on each block is a permutation. Share the weight $k_n$ equally among the $(n-1)!$ cycles on a block of size $n$. Keep the noncrossing partitions, with each cycle following the order on the circle. We call this operation type $A$.
+
+\begin{introthm}
+The passage from all permutations to noncrossing permutations gives the rule
+\[
+  \mu\longrightarrow\mu^A,\qquad
+  \kappa_n(\mu^A)=\frac{k_n(\mu)}{(n-1)!}.
+\]
+It takes the Gaussian to the semicircle and the exponential to the Marchenko-Pastur law. Among laws with all moments, its only fixed points are the uniform laws on intervals, including the point masses.
+\end{introthm}
+
+Thus the uniform law is its own free analogue. For our second question we have to go backwards. Do the moments we obtain in this way come from a probability law?
+
+The arcsine on $[-2,2]$ has free cumulants $2,-2$ in orders $2,4$. Its classical predecessor would have variance $2$ and fourth moment $6(-2)+3\cdot 2^2=0$. This is impossible.
+
+Now give each letter a sign. Put $1,\ldots,n,-1,\ldots,-n$ around a circle. A signed permutation sends $i$ to $\pm\sigma(i)$ according to its sign and $-i$ to the opposite point. Average over the $2^n$ choices of signs and keep only the noncrossing permutations of these $2n$ letters. This gives type $B$.
+
+\begin{introthm}
+For a law $\mu$ with all moments, counting noncrossing signed permutations gives
+\[
+       m_n(\mu^B)=\frac{n+1}{2^n}\,m_n(\mu^A).
+\]
+In particular the exponential law of mean $1$ goes to the arcsine law on $[0,2]$. For inputs with exponential moments near zero, if $\mu^B$ exists, the law $\mu^A$ is the law of $UY$, with $Y$ of law $\mu^B$ and $U$ independent and uniform on $[0,2]$.
+\end{introthm}
+
+In other words, the missing classical law for the arcsine was sitting next to it in the list of examples in \cite{fp}, which was motivational for the present paper.
+
+\medskip
+
+For the exponential all the cycle weights are $1$. Up to dilation, the computation is
+\[
+       n!\ \longrightarrow\ \frac{1}{n+1}\binom{2n}{n}
+       \qquad\hbox{or}\qquad
+       2^n n!\ \longrightarrow\ \binom{2n}{n}.
+\]
+The factor $n+1$ comes from the covering of noncrossing partitions discovered by Biane, Goodman and Nica \cite{bgn}. The reciprocal of $n+1$ is the $n$-th moment of the piece of stick we started with.
+
+How far is a permutation from being noncrossing? Go from the identity to the long cycle by the shortest route through that permutation. A step interchanges $2$ letters. In type $B$ we may also change one sign, or interchange $2$ letters and change both signs. The number of extra steps is twice the genus $g$. Give each term a factor $h^{2g}$. At $h=1$ we keep everything, and at $h=0$ only the noncrossing terms remain. Call the ordinary and signed moments $A_n(h)$ and $B_n(h)$.
+
+\begin{introthm}
+For the uniform law on $[0,1]$ we have, for $0\leq h\leq 1$,
+\[
+ A_n(h)=\frac{1}{n+1},\qquad
+ B_n(h)=\int_0^1\left(\frac{1-h}{2}+hx\right)^n dx.
+\]
+Thus in type $A$ the cancellation takes place separately at every positive genus. In type $B$ the interval contracts to its midpoint.
+\end{introthm}
+In fact, cancellation at genus $1$ in every order already characterizes the uniform laws. The Bernoulli numbers originally turned up in a problem about sums of powers. In going from ordinary to signed permutations we have to take a difference. To come back we have to sum powers. So the same numbers that gave us our first example also give us the inverse calculation for \emph{every} input.
+
+There is more arithmetic hidden in Theorem C. Sort the permutations of $6$ letters without odd cycles according to genus. In the last group we find $24$ permutations of cycle lengths $2,4$ and $84$ permutations consisting of a single $6$-cycle. For the centered uniform of width $1$ their weights cancel,
+\[
+                 24\cdot\frac1{12}\cdot\frac{-1}{720}
+                        +84\cdot\frac1{30240}=0.
+\]
+For even $n\geq4$ the group of highest genus gives Miki's identity \cite{miki} for Bernoulli numbers. Writing $H_n=1+1/2+\ldots+1/n$ for the harmonic number, we have
+\[
+  \sum_{\substack{2\leq j\leq n-2\\ j\ {\rm even}}}
+       \left(\binom nj-1\right)\frac{B_j B_{n-j}}{j(n-j)}
+             =-2H_n\frac{B_n}{n}.
+\]
+Here $H_n$ comes from counting long cycles. In fact, we can even tell whether a prime $p$ is irregular by counting the $(p-1)$-cycles at each genus.
+
+What if we want to see the odd zeta values as well? Euler's formula for $\zeta(2j)$ will give us the even ones from the Bernoulli numbers. But $\zeta(3)$, for instance, seems to be completely absent. To find it, we can go back to an old friend. Start with $N$ independent exponentials of mean $1$, take the largest and subtract its mean. Let $Z$ be the limiting variable.
+
+\begin{introthm}
+The ordinary image of the centered Gumbel variable $Z$ exists and satisfies
+\[
+               \kappa_n(Z^A)=\zeta(n)=\sum_{j=1}^\infty\frac1{j^n}
+\]
+for every $n\geq 2$. For the difference of $2$ independent copies of $Z$, the cycle weights are precisely the absolute values of those of the uniform law on $[-\pi,\pi]$.
+\end{introthm}
+
+Subtracting an independent copy explains why the odd zeta values disappeared. Deleting the multiples of a prime in the zeta sums gives another way of changing the cycle weights.
+
+Finally, how serious is the positivity problem for the original operation $\mu\to\mu^A$? Adding a single uniform variable gives a useful answer.
+
+\begin{introthm}
+Let $X_1,\ldots,X_m$ be independent variables, each supported on an interval of length at most $d>0$. Add one independent uniform variable on $[0,d]$. The sum has a type $A$ image, with density bounded by $1/d$. The width $d$ is optimal even for one variable taking the values $0,d$ with equal probabilities.
+\end{introthm}
+
+There is a similar phenomenon for a Poisson variable of mean $t>0$. By itself it has a type $A$ image exactly for $t\geq e^2/4$. Add an independent uniform on $[0,1]$ and every rate works. The sum even has a type $B$ image exactly for $t\leq1$.
+
+There are 2 connections with earlier work. Write $M_X(z)=E(e^{zX})$ and let $R$ be the series of free cumulants, starting with the mean. The type $A$ rule reads $R_{X^A}=(\log M_X)'$. With $*$ denoting classical convolution and $\nu=(u*\rho)^A$, we get
+\[
+             R_\nu-R_u=(\log M_\rho)'.
+\]
+The left hand side is the quantized $R$-transform of Bufetov and Gorin \cite{bg}. In their work on unitary characters it adds under quantized free convolution. The uniform is the neutral element. In our language this simply amounts to adding independent variables before putting in the one uniform. Theorem E gives a direct existence proof for arbitrary real summands of the indicated widths.
+
+A second connection comes from the gamma and Poisson laws. For shape $t$ and rate $1$ the gamma law has $k_n=t(n-1)!$, whereas the Poisson law of mean $t$ has $k_n=t$. Thus counting cycles for one and blocks for the other gives the same free law. For every compactly supported Bercovici-Pata image the same change of input is possible, by the integral transformation of Barndorff-Nielsen, Maejima and Sato \cite{bms} onto the Thorin class.
+
+The paper is organized as follows. Sections 1-4 introduce the 2 operations. Sections 5-7 deal with the genus and the Bernoulli numbers, and Sections 8-9 with the zeta function. Readers interested in the counting can stop there. Section 10 compares the exponential and the Gaussian at intermediate genera. Sections 11-12 study positivity, ending with the uniform law between the arcsine and the semicircle.
+
+\medskip
+\noindent{\em Acknowledgments.} We would like to thank Claude for a very useful report on this paper.
+
+\section{From moments to partitions}
+When we add the scores of 2 independent dice, which quantities can we simply add? The mean and the variance add. The fourth moment does something less convenient. For independent centered $X,Y$ we have
+\[
+ E((X+Y)^4)=E(X^4)+6E(X^2)E(Y^2)+E(Y^4).
+\]
+There is an easy repair. Subtract $3$ times the square of the variance. The mixed term disappears. Thus $E(X^4)-3E(X^2)^2$ is additive for centered variables. This is the fourth classical cumulant. The $3$ counts the ways of pairing $4$ letters.
+
+We will work with real random variables having moments of all orders, writing $m_n=E(X^n)$, $m_0=1$. A partition of $[n]=\{1,\ldots,n\}$ is a collection of disjoint nonempty sets, called blocks, with union $[n]$. A crossing means that for some $a<b<c<d$, one block contains $a,c$ and another block contains $b,d$. Write $P(n)$ for all partitions and $NC(n)$ for those without crossings.
+
+\begin{defn}
+The classical cumulants $k_n$ and the free cumulants $\kappa_n$ are given by
+\[
+ m_n=\sum_{\pi\in P(n)}\prod_{V\in\pi}k_{|V|},
+ \qquad
+ m_n=\sum_{\pi\in NC(n)}\prod_{V\in\pi}\kappa_{|V|}.
+\]
+Thus a block contributes according to its size, and the contributions of the blocks are multiplied.
+\end{defn}
+
+Read either recipe backwards. Subtract the known terms and the one-block term is left. For example in order $3$ there is one partition into singletons, there are $3$ choices for a pair and there is one triple. Nothing can cross yet. Thus
+\[
+ m_1=k_1,\qquad m_2=k_1^2+k_2,\qquad
+ m_3=k_1^3+3k_1k_2+k_3
+\]
+and precisely the same formulas hold with $\kappa$ in place of $k$. In particular both recipes begin with the mean and variance. Here is where they part company.
+\[
+ \begin{array}{|c|c|c|c|c|c|}
+ \hline
+ \text{Block sizes}&1+1+1+1&2+1+1&2+2&3+1&4\\
+ \hline
+ P(4)&1&6&3&4&1\\
+ NC(4)&1&6&2&4&1\\
+ \hline
+\end{array}
+\]
+For a centered variable all columns containing a singleton disappear. In this case
+\[
+               k_4=m_4-3m_2^2,\qquad \kappa_4=m_4-2m_2^2.
+\]
+For instance, on $[-1/2,1/2]$ the uniform law has $m_2=1/12$ and $m_4=1/80$. Thus $k_4=-1/120$ and $\kappa_4=-1/720$.
+
+\medskip
+{\em Adding variables.} For independent random variables the $k_n$ add. In free probability there is another notion of independence, called freeness, for which the $\kappa_n$ add. These 2 additions of laws are denoted by $*$ and $\boxplus$. The only existence result about free addition that we need is that for compactly supported laws $\mu,\nu$ there is a compactly supported law with free cumulants $\kappa_n(\mu)+\kappa_n(\nu)$. See Nica and Speicher \cite{ns} and Voiculescu, Dykema and Nica \cite{vdn}. The counting arguments do not require this result.
+
+Adding a constant $a$ increases only the first entry, by $a$, in either list. Indeed on expanding the partition formula, choose the positions occupied by extra singletons of weight $a$. On the other positions take any of the old partitions. This is precisely the binomial expansion of $E((X+a)^n)$. Similarly multiplying $X$ by $b$ multiplies the $n$-th entry by $b^n$.
+
+\medskip
+{\em Keeping the accounts.} We will use power series to do the counting. The notation $[z^n]f$ means the coefficient of $z^n$ in $f$. There are 2 useful ways of keeping the moments together,
+\[
+ M(z)=\sum_{n\geq0}m_n\frac{z^n}{n!},\qquad
+ H(z)=\sum_{n\geq0}m_nz^n.
+\]
+The factorials in $M$ allow us to choose arbitrary sets of labels. We omit them in $H$ when the labels must stay in order. With our notation $M(z)=E(e^{zX})=F(-iz)$ near $0$ whenever exponential moments exist there, with $F$ the Fourier transform with sign $+i$.
+
+\begin{prop}
+The $2$ moment formulas are equivalent to
+\[
+ \log M(z)=\sum_{n\geq1}k_n\frac{z^n}{n!},
+ \qquad H(z)=1+\sum_{j\geq1}\kappa_j z^j H(z)^j.
+\]
+These identities hold coefficient by coefficient, even if the series do not converge.
+\end{prop}
+
+\begin{proof}
+Exponentiate the first identity. A product with block sizes $j_1,\ldots,j_r$ acquires the factor $n!/(j_1!\ldots j_r!)$ when we recover $m_n$. This distributes the labels into ordered blocks. The factor $1/r!$ in the exponential forgets their order.
+
+For the other formula look at the block containing $1$. If it has $j$ letters, they leave $j$ gaps, including the interval after the last letter. A block meeting 2 gaps would cross our chosen block. Each gap can therefore be filled independently, giving the factor $H^j$. The empty partition gives the initial $1$.
+\end{proof}
+
+Here is the second proof in a picture. The block containing $1$ is $\{1,4,6\}$. Each of the 3 indicated intervals is free to carry a smaller noncrossing partition.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.75cm]
+\draw[very thick,bluecurve] (1,0) arc(180:0:1.5) (4,0) arc(180:0:1);
+\foreach \i in {1,...,9}{\fill (\i,0) circle (1.7pt);\node[below] at (\i,0){$\i$};}
+\foreach \i in {1,4,6}{\fill[bluecurve] (\i,0) circle (2.1pt);}
+\foreach \a/\b/\c/\lab in {1.7/3.3/2.5/1,4.7/5.3/5/2,6.7/9.3/8/3}{
+\draw[thick,tealcurve] (\a,-.62)--(\a,-.79)--(\b,-.79)--(\b,-.62);
+\node[tealcurve] at (\c,-1.2) {gap $\lab$};}
+\end{tikzpicture}
+\end{center}
+For example, set every $\kappa_j$ equal to $1$. Then $H=1/(1-zH)$, or $H=1+zH^2$. Expanding the quadratic solution with constant term $1$ gives
+\[
+           H(z)=\frac{1-\sqrt{1-4z}}{2z}
+                =\sum_{n\geq0} C_nz^n,\qquad
+           C_n=\frac1{n+1}\binom{2n}{n}.
+\]
+These Catalan numbers count noncrossing partitions. They are also the moments of the law $\pi_1$ with density $\sqrt{(4-x)/x}/(2\pi)$ on $(0,4)$, as we check in Section 4. With only $\kappa_2=1$ different from zero we get the same equation with $z^2$ in place of $z$. This gives the semicircle density $\sqrt{4-x^2}/(2\pi)$ on $[-2,2]$, by putting $x^2$ in place of the positive variable in $\pi_1$ and choosing the sign fairly.
+
+There is one more convenient way to write the gap formula. Put
+\[
+ R(w)=\sum_{j\geq1}\kappa_jw^{j-1},\qquad
+ G(\xi)=\frac1{\xi}H(1/\xi).
+\]
+For a bounded variable the latter is $E(1/(\xi-X))$ near infinity, by the geometric series. It is called the Cauchy transform. Write $w=zH(z)$ in the gap formula. Dividing $H=1+wR(w)$ by $w$ gives
+\[
+          \xi=\frac1w+R(w),\qquad w=G(\xi),\quad \xi=1/z .
+\]
+Thus $1/w+R(w)$ is the inverse of $G$ for composition. The name $R$-transform simply refers to the series of free cumulants. We will use whichever of these formulas gives the shortest computation.
+
+\section{From blocks to cycles}
+A block tells us who is sitting at a table. A cycle also tells us in which order they are sitting. With $4$ guests we can put guest $1$ first and arrange the others at will, giving
+\[
+ (1234),\quad(1243),\quad(1324),\quad(1342),\quad(1423),\quad(1432).
+\]
+All $6$ cycles have the same underlying block. Only the first follows the prescribed order. In particular even reversing the arrows of a cycle can matter.
+
+For a permutation to be noncrossing we require that the blocks do not cross and that each cycle follows the order of the circle. A useful equivalent test, due to Biane \cite{biane}, uses the minimum number of interchanges needed to build a permutation. Denote this number by $l(\sigma)$, count fixed points as cycles, and write $\gamma=(1\,2\,\ldots\,n)$. Then
+\[
+ l(\sigma)=n-\#\sigma,\qquad
+ \sigma\text{ noncrossing}\iff
+ l(\sigma)+l(\sigma^{-1}\gamma)=n-1 .
+\]
+Indeed each interchange either joins 2 cycles or splits one in 2. Going backwards from $\gamma$ along a shortest path splits cycles into consecutive pieces in their own order. Conversely one can cut off an interval block of a noncrossing partition and continue on the complement. This explains the test. Products are composed from right to left.
+
+For instance the crossing pairing $\sigma=(1\,3)(2\,4)$ needs $2$ interchanges. With $\gamma=(1\,2\,3\,4)$ we find
+\[
+           \sigma^{-1}\gamma=(1\,4\,3\,2),\qquad 2+3>3.
+\]
+The pairing $(1\,2)(3\,4)$ leaves just $(2\,4)$ to be done, so that $2+1=3$. The other noncrossing pairing $(1\,4)(2\,3)$ leaves $(1\,3)$ and gives the same count.
+
+\begin{defn}
+For a classical law $\mu$ put
+\[
+    r_j=\frac{k_j(\mu)}{(j-1)!},\qquad
+    r_\sigma=\prod_{C\text{ cycle of }\sigma} r_{|C|}.
+\]
+The type $A$ moments are obtained by summing $r_\sigma$ over the noncrossing permutations. We write $\mu^A$ for the resulting law when it exists and is determined by its moments.
+\end{defn}
+
+For comparison, the Bercovici-Pata bijection \cite{bp} takes a classically infinitely divisible law $\mu$ with all moments to the law $\mu^+$ with $\kappa_n(\mu^+)=k_n(\mu)$. The difference appears on $3$ letters. Of the $2$ cycles of length $3$ only $(1\,2\,3)$ survives, so type $A$ gives $k_3/2$ instead of $k_3$.
+
+\begin{prop}
+The classical and type $A$ moments, and the corresponding transforms, satisfy
+\[
+ m_n(\mu)=\sum_{\sigma\in S_n}r_\sigma,\qquad
+ \kappa_n(\mu^A)=r_n,\qquad R_{\mu^A}(z)=(\log M_\mu)'(z).
+\]
+In particular the operation commutes with affine changes of variable and takes classical convolution to free convolution whenever the $2$ images exist and have compact support.
+\end{prop}
+
+\begin{proof}
+Group the permutations by their cycle partitions. On a block of size $j$ the total weight is $(j-1)!r_j=k_j$. In the noncrossing sum there is just one cyclic order on each block, giving the second formula. Differentiating $\log M_\mu$ proves the third. The last assertions follow from the corresponding rules for cumulants.
+\end{proof}
+
+It is useful to see once how small the change in the rule is, and how much it does. For the exponential of mean $1$ we have $M(z)=1/(1-z)$. Differentiating its logarithm gives $1/(1-z)$. All the cycle weights are therefore $1$. Compare the counts for a Poisson variable of the same mean, for which $\log M=e^z-1$ and all the block weights are $1$.
+\[
+\begin{array}{|l|r|r|r|r|r|l|}
+ \hline
+ n&1&2&3&4&5&\text{What we count}\\
+\hline
+ \text{Poisson}&1&2&5&15&52&\text{Partitions}\\
+ \text{Exponential}&1&2&6&24&120&\text{Permutations}\\
+ \text{Marchenko-Pastur}&1&2&5&14&42&\text{Either, noncrossing}\\
+\hline
+\end{array}
+\]
+In each of the first 2 rows, keeping the noncrossing objects gives the last row. This is why the 2 correspondences can have the same output with different inputs.
+
+For a Gaussian only orders $1,2$ matter, giving the same answer as Bercovici-Pata. For a gamma variable of shape $s$ and rate $t$, $M(z)=(1-z/t)^{-s}$ gives $r_n=s/t^n$, so the answer is the law of $X/t$ with $X$ of law $\pi_s$. Independent sums of signed multiples of exponential variables therefore give free sums of the corresponding multiples of $\pi_1$. This is the simplest case of the change of input of Barndorff-Nielsen, Maejima and Sato \cite{bms} and Jurek \cite{jurek}. The factor $(n-1)!$ is the integral of $w^n$ against $e^{-w}\,dw/w$. We return to this at the end of Section 11.
+
+\medskip
+{\em The uniform calculation.} Our convention for the Bernoulli numbers is
+\[
+ \frac z{e^z-1}=\sum_{n\geq0}B_n\frac{z^n}{n!}
+       =1-\frac z2+\frac{z^2}{12}-\frac{z^4}{720}+\frac{z^6}{30240}+\ldots .
+\]
+Adding $z/2$ gives an even series, so changing $z$ to $-z$ affects only the linear term. We can now prove Theorem A from the introduction.
+
+\begin{thm}
+Passing from all permutations to noncrossing permutations gives
+\[
+             \kappa_n(\mu^A)=\frac{k_n(\mu)}{(n-1)!}.
+\]
+It takes the standard Gaussian to the semicircle of variance $1$ and the exponential of mean $1$ to the Marchenko-Pastur law of parameter $1$. Among laws with all moments the fixed points are exactly the uniform laws on bounded intervals, including point masses.
+\end{thm}
+
+\begin{proof}
+The formula follows by counting cyclic orders on each block. For the standard Gaussian only $\kappa_2=1$ survives, and for the exponential all $\kappa_n=1$, giving the $2$ laws above. Write $u_t$ for the uniform law on $[0,t]$. For $u=u_1$ we get
+\[
+ M_u(z)=\frac{e^z-1}{z},\qquad
+ G_u(\xi)=\log\frac{\xi}{\xi-1},\qquad
+ G_u^{-1}(z)=\frac{1}{1-e^{-z}}=\frac1z+(\log M_u)'(z).
+\]
+Thus $u^A=u$. Comparing coefficients gives $k_n(u)=(-1)^n B_n/n$ and $\kappa_n(u)=(-1)^n B_n/n!$ for $n\geq1$. Affine changes give all intervals.
+
+For uniqueness compare the 2 permutation sums in order $n$. The coefficient of $r_n$ in their difference is $(n-1)!-1$. From $n=3$ onwards this is nonzero and all the remaining terms involve only $r_1,\ldots,r_{n-1}$. Thus the mean and variance determine everything. There is a uniform law with those 2 parameters, and it is determined by its moments.
+\end{proof}
+
+The same count of cyclic orders occurs in Bauer, Bernard, Biane and Hruza \cite{bbbh}. Their noncoincident exclusion process cumulants carry an additional sign $(-1)^{n-1}$. Here we use ordinary cumulants of a single real law.
+
+For readers preferring to work with moments alone, the inversion in the proof is just the identity
+\[
+ zH_u(z)=\sum_{j\geq1}\frac{z^j}{j}=-\log(1-z).
+\]
+Putting $w=-\log(1-z)$ gives $1/z=1/(1-e^{-w})$. To identify the interval in the uniqueness argument, take the mean $a$ and variance $v$ and choose the endpoints $a-\sqrt{3v},a+\sqrt{3v}$.
+
+\medskip
+{\em A point about existence.} There is no reason for arbitrary proposed moments to be moments of a probability law. Once existence is settled, uniqueness will usually be easy here.
+
+If $M_\mu$ converges near $0$, then $|r_j|\leq C^j$ for some $C$. There are at most $4^n$ noncrossing partitions, so any positive answer is compactly supported. Conversely a compactly supported image determines the input, since
+\[
+          M_\mu(z)=\exp\left(\int_0^z R_{\mu^A}(w)\,dw\right)
+\]
+then converges near $0$. The even moments justify exponential integrability there by the series for $\cosh$. We will use this observation also for other moment sequences.
+
+Indeed a moment bound $m_{2n}\leq D^{2n}$ implies that the mass outside $[-D-\epsilon,D+\epsilon]$ is at most $(D/(D+\epsilon))^{2n}$ for every $n$. Thus the law is supported on $[-D,D]$, where approximation by polynomials gives uniqueness. We will see examples where positivity fails, even for an input taking just 2 values.
+
+\section{Putting signs on the letters}
+The arcsine density is easy to recognize. Pick a point uniformly on the unit circle and read off its horizontal coordinate. The point spends more time close to the 2 extremes of its horizontal motion, which accounts for the peaks at the endpoints. Add $1$ to the coordinate. If $\theta$ is uniform on $[0,2\pi]$, the resulting variable has moments
+\[
+ E((1+\cos\theta)^n)=2^{-n}E((1+e^{i\theta})^n(1+e^{-i\theta})^n)
+                =2^{-n}\binom{2n}{n}.
+\]
+Indeed only opposite powers survive the average. Compare with the Catalan numbers. We need to multiply the count by $n+1$ and then divide by $2^n$. The denominator suggests tossing a coin for each letter. The numerator is more interesting.
+
+Write $W_n$ for the group of permutations of $\{\pm 1,\ldots,\pm n\}$ commuting with negation. An element $w$ is given by
+\[
+           w(i)=\varepsilon_i\sigma(i),\qquad 1\leq i\leq n,
+\]
+with $\sigma\in S_n$ and $\varepsilon_i=\pm 1$. We write $|w|=\sigma$. Use the long cycle $\Gamma=(1\,\ldots\,n\,{-1}\,\ldots\,{-n})$, so that $|\Gamma|=\gamma$. A cycle of $\sigma$ is positive or negative according to the product of its signs.
+
+For example take $n=3$ and $\sigma=(1\,2)(3)$. The sign choice $(-,+,-)$ gives $w(1)=-2$, $w(2)=1$, $w(3)=-3$. The values at $-1,-2,-3$ follow by changing signs. Both cycles of $\sigma$ are negative.
+
+We use reflection length $l_B$, allowing a change of one sign, or an interchange of 2 letters with the same optional sign change on both. In particular
+\[
+              l_B(w)=n-\#\{\text{positive cycles of }w\}.
+\]
+Indeed each reflection changes the number of positive cycles by one, as seen by joining or splitting cycles or changing a sign. Conversely, conjugation by sign changes puts all the signs of each cycle at a single place. A positive cycle of length $j$ costs $j-1$ interchanges and a negative one costs one further sign change.
+
+\begin{defn}
+The type $B$ moment of order $n$ is
+\[
+  2^{-n}\sum_{l_B(w)+l_B(w^{-1}\Gamma)=n}r_{|w|}.
+\]
+We write $\mu^B$ for the corresponding law under the same convention as in type $A$.
+\end{defn}
+
+The factor $2^{-n}$ makes the unrestricted sum equal to the original moment of $\mu$. Thus we are applying exactly the same restriction to a shortest path as before. Our output is a scalar law. We use type $B$ for the underlying group, with no second component in the cumulants.
+
+For $n=2$ one can do the whole enumeration by hand. We give the ordered pair $(l_B(w),l_B(w^{-1}\Gamma))$ for each sign choice. The target sum is $2$.
+\[
+\begin{array}{|c|c|c|c|c|}
+ \hline
+ \sigma&++&+-&-+&- -\\
+\hline
+ (1)(2)&(0,2)&(1,1)&(1,1)&(2,2)\\
+ (12)&(1,1)&(2,0)&(2,2)&(1,1)\\
+\hline
+\end{array}
+\]
+Thus $3$ choices survive in each row. This is the first instance in which we discard a sign choice. We now explain how to do it without writing out the $2^n$ columns.
+
+\begin{lem}
+Each noncrossing permutation of $n$ letters has $n+1$ noncrossing signed lifts. A crossing permutation has none.
+\end{lem}
+
+\begin{proof}
+This is the covering theorem of Biane, Goodman and Nica \cite{bgn}. We give a proof that will keep track of the crossing terms as well. Put $\tau=\sigma^{-1}\gamma$. Draw one black vertex per cycle of $\sigma$ and one white vertex per cycle of $\tau$. The edge $i$ joins the 2 cycles containing $i$. The graph is connected, since $\sigma\tau=\gamma$ is transitive. Write $v=\#\sigma+\#\tau$.
+
+For example take $\sigma=(1\,2)(3)$, so $\tau=(1)(2\,3)$. Here is its graph, with black vertices for $\sigma$ and white ones for $\tau$. The numbers on the edges are the letters.
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\lab/\col in {0/1/bluecurve,3/2/tealcurve,6/3/plumcurve}{
+ \draw[very thick,\col] (\x,0)--(\x+3,0);
+ \node[above,\col] at (\x+1.5,0) {$\lab$};}
+\foreach \x/\lab in {0/1,3/12,6/23,9/3}{\draw[thick,fill=white] (\x,0) circle (.10);\node[below] at (\x,-.12){$(\lab)$};}
+\foreach \x in {3,9}{\fill (\x,0) circle (.10);}
+\end{tikzpicture}
+\end{center}
+Give edge $i$ the sign $\varepsilon_i$. The products at the black vertices are the cycle signs of $w$. At the white vertices they are those of $w^{-1}\Gamma$ except for one fixed reversal, at the vertex containing $n$. Indeed the sign of $w^{-1}\Gamma$ at $j$ is $\varepsilon_{\tau(j)}$ times the sign of $\Gamma$ at $j$. Thus the number $d$ of negative vertices is odd. The excess length is
+\[
+       l_B(w)+l_B(w^{-1}\Gamma)-n=n-v+d.
+\]
+We have $v\leq n+1$, with equality precisely in the noncrossing case. For zero excess we must have $v=n+1$ and $d=1$. The graph is then a tree. Pick the negative vertex at will. Successively deleting leaves forces every edge sign, and the final constraint holds by parity. There are exactly $n+1$ choices.
+\end{proof}
+
+To see the last step on the picture, first specify what the products at the 4 vertices must be, remembering the fixed reversal at the white vertex $(23)$. The leftmost vertex forces the sign on edge $1$, the rightmost forces edge $3$, and then only edge $2$ is left. The constraint at the last vertex is automatic because every edge has 2 ends.
+
+Each surviving permutation contributes its weight $n+1$ times, with the factor $2^{-n}$. Thus the signed moment is $(n+1)/2^n$ times the ordinary type $A$ moment. For the exponential $e_1$ of mean $1$ this gives
+\[
+     m_n(e_1^A)=C_n,\qquad
+     m_n(e_1^B)=2^{-n}\binom{2n}{n}.
+\]
+In particular $e_1^B$ has density $1/(\pi\sqrt{x(2-x)})$ on $(0,2)$. For rate $t$ we have $Y\sim e_t^B$ precisely when $tY$ has the law of $1+\cos\theta$. Consequently, for $s>0$,
+\[
+           2\sqrt s\,(tY-1)\sim\alpha_s,\qquad
+           2stY\sim\alpha_s'.
+\]
+The centering in the first formula takes place after the operation. Indeed the signed rule preserves the mean but multiplies the second moment by $3/4$, so it cannot commute with translations.
+
+Let us compare the actual moments. The exponential and the 2 answers all have mean $1$. The arcsine separates from the other 2 in order $2$, and the exponential separates from Marchenko-Pastur in order $3$.
+\[
+\begin{array}{|l|r|r|r|r|r|}
+ \hline
+ n&1&2&3&4&5\\
+\hline
+ E\text{ exponential}&1&2&6&24&120\\
+ E^A\text{ Marchenko-Pastur}&1&2&5&14&42\\
+ E^B\text{ arcsine on }[0,2]&1&3/2&5/2&35/8&63/8\\
+\hline
+\end{array}
+\]
+
+\section{The uniform factor}
+Suppose our only information about 2 variables is that the ratio of their moments is $2^n/(n+1)$ whenever the denominator is nonzero, with simultaneous zeros otherwise. This ratio looks familiar. It is the moment of a variable $V$ uniform on $[0,2]$. Since independent products multiply moments, there is a good reason to look for an independent uniform multiplier.
+
+First let us do the calculation with densities. Take $Y=1+\cos\theta$, independent of $V$. Given $Y=y$, the product $VY$ is uniform between $0$ and $2y$. For $0<x<4$ its density is therefore
+\[
+ \int_{x/2}^2\frac{dy}{2\pi y\sqrt{y(2-y)}}
+             =\frac1{2\pi}\sqrt{\frac{4-x}{x}} .
+\]
+Indeed the derivative of $\sqrt{(2-y)/y}$ is $-1/(y\sqrt{y(2-y)})$. This verifies the density used in Section 1. In particular we can sample the Marchenko-Pastur law by projecting a point on a circle, shifting by $1$ and multiplying by an independent uniform. We draw the 2 densities on the same vertical scale, truncating the peaks.
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=1.38cm]
+\foreach \x/\r/\lab/\col in {0/2/Arcsine/bluecurve,5.1/4/Marchenko-Pastur/plumcurve}{
+\begin{scope}[xshift=\x cm]
+\draw[->] (-.15,0)--(\r+.4,0);\draw[->] (0,0)--(0,1.58);
+\node[below] at (0,0){$0$};\node[below] at (\r,0){$\r$};
+\node[\col] at (.5*\r,-.72){\lab};
+\end{scope}}
+\draw[very thick,bluecurve,domain=12.8:167.2,samples=90,smooth,variable=\t] plot ({1+cos(\t)},{1/(pi*sin(\t))});
+\begin{scope}[xshift=5.1cm]
+\draw[very thick,plumcurve,domain=6.4:90,samples=90,smooth,variable=\t] plot ({4*sin(\t)^2},{cos(\t)/(2*pi*sin(\t))});
+\end{scope}
+\end{tikzpicture}
+\end{center}
+For any positive $Y$ the same conditional argument gives a decreasing density to the right of $0$. Negative values of $Y$ produce the reflected picture on the left. This suggests an exact test.
+
+Call a law unimodal at $0$ if, apart from a possible atom there, its density increases on the negative half-line and decreases on the positive half-line, in the weak sense. We can now prove Theorem B from the introduction, together with a converse.
+
+\begin{thm}
+For any input $\mu$ with all moments the $2$ moment sequences satisfy
+\[
+                m_n(\mu^B)=\frac{n+1}{2^n}\,m_n(\mu^A).
+\]
+In particular type $B$ takes the exponential of mean $1$ to the arcsine on $[0,2]$. Suppose now that $M_\mu$ converges near $0$. Then $\mu^B$ exists if and only if $\mu^A$ exists and is unimodal at $0$. In this case, for $Y\sim\mu^B$ and $U$ independent and uniform on $[0,2]$, we have
+\[
+           UY\sim\mu^A,\qquad G_{2Y}(\xi)=-\xi G_{\mu^A}'(\xi).
+\]
+Here $G_{2Y}$ denotes the Cauchy transform of the law of $2Y$.
+\end{thm}
+
+\begin{proof}
+Each noncrossing permutation has $n+1$ noncrossing signed lifts, each carrying $2^{-n}$ of its weight. For the exponential this turns the Catalan numbers into $2^{-n}\binom{2n}{n}$, the arcsine moments. Now $E(U^n)=2^n/(n+1)$, so $UY$ has the required type $A$ moments. They determine the law by the bound in Section 2. Differentiating the Cauchy series gives the formula for $G_{2Y}$. Given $2Y=y$, the product is uniform between $0$ and $y$, giving unimodality.
+
+Conversely, use the uniform mixture description of Khintchine, see Olshen and Savage \cite{os}. For a decreasing right-continuous density $f$ on $(0,\infty)$ put mass $-y\,df(y)$ at the possible right endpoints $y>0$. Mixing the densities $[0<x<y]/y$ recovers $f(x)$ almost everywhere. Reflect for the negative half-line and keep the atom at $0$. The resulting endpoint law has total mass one by integration. Half the endpoint has exactly the required moments and is bounded.
+\end{proof}
+
+Thus an independent uniform multiplier, the same one for all inputs, explains the change of type. We record 3 consequences.
+
+\begin{cor}
+For the uniform law on $[a,b]$ with $a<b$ the signed answer exists exactly when $a\leq 0\leq b$, and is then
+\[
+             \frac{-a}{b-a}\delta_{a/2}+\frac{b}{b-a}\delta_{b/2}.
+\]
+For a gamma variable of positive shape $s$ the signed answer exists exactly when $s=1$.
+\end{cor}
+
+\begin{proof}
+For the uniform law take the endpoints of the 2 pieces cut out by $0$. For the gamma law we may take rate $1$. The continuous part of $\pi_s$ has support $[(1-\sqrt s)^2,(1+\sqrt s)^2]$. If $s\ne 1$ there is a gap to the right of $0$, even when there is an atom at $0$. For $s=1$ we have already exhibited the arcsine answer.
+\end{proof}
+
+In particular the centered uniform on $[-2,2]$ goes to a fair sign, and $u_t$ goes to its midpoint. For comparison, the centered Gaussian of variance $1$ goes in type $B$ to the density
+\[
+           \frac{2x^2}{\pi\sqrt{1-x^2}},\qquad -1<x<1,
+\]
+by applying the endpoint formula to the semicircle density. It is the exponential which gives the ordinary arcsine.
+
+\medskip
+{\em A table of laws.} We can now collect the examples, including both normalizations of the arcsine. The first table uses the Bercovici-Pata rule for 8 of the 12 laws of Chapter 10 of \cite{fp}. The parameter $t$ is positive and $[E]$ is $1$ if the condition $E$ holds and $0$ otherwise.
+
+\[
+\begin{array}{|l|c|l|}
+ \hline
+ \text{Classical law}&k_n=\kappa_n&\text{Free law}\\
+\hline
+ g_t & t[n=2] & \gamma_t\\
+ g_t^t & t[n=1]+t[n=2] &\gamma_t^t\\
+ p_t & t &\pi_t\\
+ p_t^2 & t[n\text{ even}] & \pi_t^2\\
+\hline
+\end{array}
+\]
+The first 2 lines are the Gaussian and semicircle, centered or translated by $t$, with variance $t$. The last 2 are the Poisson and free Poisson of rate $t$, with jumps $1$ or with jumps $\pm 1$ of equal probabilities.
+
+A Poisson sum with jumps $\pm 1$ means that we toss a fair coin independently for each jump. Its log moment generating function is $t(\cosh z-1)$, explaining the last row. In the second table both columns refer to the same law, with $u_t$ uniform on $[0,t]$, $e_t$ exponential of rate $t$, and $\alpha_t,\alpha'_t$ the arcsines on $[-2\sqrt t,2\sqrt t]$ and $[0,4t]$.
+
+\[
+\begin{array}{|l|c|c|}
+ \hline
+ \text{Law}& k_n&\kappa_n\\
+\hline
+ e_t &(n-1)!/t^n & c_n/t^n\\
+ u_t &(-t)^n B_n/n &(-t)^n B_n/n!\\
+ \alpha_t,\ n=2j & (2j)![z^{2j}]\log I_t(z)&2(-1)^{j-1}t^j C_{j-1}\\
+ \alpha_t' & 2t[n=1]+k_n(\alpha_{t^2}) & 2t[n=1]+\kappa_n(\alpha_{t^2})\\
+\hline
+\end{array}
+\]
+Here $I_t(z)=\sum_{j\geq 0}t^j z^{2j}/(j!)^2$, the odd cumulants of $\alpha_t$ vanish, and $c_n$ counts the permutations whose cycles generate the one-block partition upon taking noncrossing closure. This means that we merge crossing blocks until there are no crossings left. In particular $c_1,c_2,\ldots$ start with $1,1,2,7,34$.
+
+Indeed $e_t$ has density $te^{-tx}$ on the positive half-line, so that $M(z)=t/(t-z)$. The law $\alpha_t$ of $2\sqrt t\cos\theta$, with $\theta$ uniform on $[0,\pi]$, has even moments $t^j\binom{2j}{j}$. Hence $M=I_t$, and inversion gives
+\[
+ G_{\alpha_t}(\xi)=\frac{1}{\sqrt{\xi^2-4t}},\qquad
+ R_{\alpha_t}(z)=\frac{\sqrt{1+4tz^2}-1}{z}.
+\]
+Squaring a variable of law $\alpha_t$ gives $\alpha_t'$, the law of $2t+2t\cos\theta$. Indeed $4t\cos^2\theta=2t+2t\cos(2\theta)$. The translation contributes only in order $1$.
+
+Here we have used the binomial series to compute $G_{\alpha_t}$ and solved a quadratic equation to find its inverse. Neither series is needed to remember the geometry. The first arcsine is a projection of the circle, and the second is the square of that projection.
+
+\medskip
+{\em Filling in the missing entries.} Suppose only the classical or only the free cumulants are given. One can always compute the moments first and then subtract the smaller partitions as in Section 1. For a direct answer, abbreviate products over the blocks by $k_\pi,\kappa_\pi$. Recall that the chromatic polynomial $\chi_H(x)$ counts proper colorings of a graph $H$ with $x$ available colors. Proper means that the endpoints of every edge get different colors. For instance a single edge gives $x(x-1)$.
+
+\begin{prop}
+Let $\overline\pi$ denote noncrossing closure and let $H_\pi$ be the graph on the blocks of $\pi$, with an edge between crossing blocks. With $\chi_H$ the chromatic polynomial, we have
+\[
+  \kappa_n=\sum_{\overline\pi=1_n} k_\pi,\qquad
+  k_n=\sum_{\pi\in P(n)} [x]\chi_{H_\pi}(x)\,\kappa_\pi.
+\]
+Here $1_n$ is the partition with one block and $[x]$ extracts the linear coefficient.
+\end{prop}
+
+\begin{proof}
+Group the classical moment sum according to $\overline\pi$. Inside each block of the closure we can choose independently a partition with one-block closure. This proves the first formula, due to Lehner \cite{lehner}, and gives the count $c_n$ above, since a block of size $j$ supports $(j-1)!$ cycles.
+
+For the second formula take a positive integer $x$. In $n![z^n]M(z)^x$ color the $n$ positions with $x$ colors, expanding the moment within each color by noncrossing partitions. A given partition is allowed precisely when its blocks are properly colored on $H_\pi$. This proves a polynomial identity in $x$. Taking its linear coefficient gives $n![z^n]\log M(z)$ on the left. This is the chromatic form of the Tutte polynomial formula of Arizmendi, Hasebe, Lehner and Vargas \cite{ahlv}.
+\end{proof}
+
+Of the $3$ pairings of $4$ letters only the crossing one is connected. It gives $[x]x(x-1)=-1$ in the second formula, the fourth classical cumulant of the semicircle of variance $1$. In the first formula it gives $+1$, the fourth free cumulant of the standard Gaussian. In general the free cumulants of the Gaussian count connected pairings. They are the classical cumulants of its predecessor under the Bercovici-Pata bijection \cite{before}.
+
+\section{Counting the signs by genus}
+A permutation of $n$ letters lies on a shortest path from the identity to the long cycle precisely when it is noncrossing. Now make a detour through an arbitrary permutation, taking a shortest path on each leg of the trip. Every step on the way either joins 2 cycles or splits a cycle in 2. To end with one cycle we must have $n-1$ more joins than splits. Thus the extra length of the trip is twice the number of splits. This number is called the genus.
+
+For example, on $3$ letters it takes $2$ steps to reach $(123)$. Going through $(132)$ costs $2$ steps to get there and another $2$ to come back to $(123)$. The genus is $1$. There is no need to draw a surface in order to use the formula. With signs we make the same calculation with the number of positive cycles in place of the number of cycles.
+
+\begin{defn}
+For $n\geq 1$ the $2$ genera and the associated moment polynomials are given by
+\[
+\begin{aligned}
+  2g_A(\sigma)&=n+1-\#\sigma-\#(\sigma^{-1}\gamma),
+    &A_n(h)&=\sum_{\sigma\in S_n}h^{2g_A(\sigma)} r_\sigma,\\
+  2g_B(w)&=l_B(w)+l_B(w^{-1}\Gamma)-n,
+    &B_n(h)&=2^{-n}\sum_{w\in W_n}h^{2g_B(w)}r_{|w|}.
+\end{aligned}
+\]
+We set $A_0(h)=B_0(h)=1$ and use $0^0=1$.
+\end{defn}
+
+Here $B_n(h)$ is a polynomial in $h$, whereas $B_n$ without an argument denotes a Bernoulli number. We can do the sum over all signs before summing over ordinary permutations.
+
+\begin{thm}
+Fix $\sigma$ of genus $g$ and put $v=n+1-2g$. The number of its lifts of genus $g+j$ is
+\[
+                      4^g\binom{v}{2j+1},\qquad j\geq 0,
+\]
+and there are no other lifts. In particular with $a=(1+h)/2$ and $b=(1-h)/2$ we have
+\[
+       B_n(h)=\frac{a^{n+1}A_n(h/a)-b^{n+1}A_n(h/b)}{a-b},
+\]
+where the right hand side is evaluated by polynomial continuation.
+\end{thm}
+
+\begin{proof}
+In the graph of Section 3, pick a spanning tree and assign arbitrary signs to the $n-v+1=2g$ edges outside it. For each prescription of an odd number $d$ of negative vertices, the signs on the tree are then forced and consistent. Since $2g_B=2g+d-1$, put $d=2j+1$ to get the count. The sum over $j$ uses
+\[
+        \sum_{j\geq 0}\binom{v}{2j+1}h^{2j}
+           =\frac{(1+h)^v-(1-h)^v}{2h}.
+\]
+Multiplying by $2^{-n}4^g h^{2g}r_\sigma$ gives the formula after summation.
+\end{proof}
+
+For example, the reverse $3$-cycle has genus $1$. Its graph has 2 vertices and 3 edges, so all 8 lifts have genus $1$. For a noncrossing $3$-cycle there are 4 lifts of genus $0$ and 4 of genus $1$. In both cases putting $h=1$ gives back the full weight of the cycle.
+
+\medskip
+{\em A sum of powers.} There is a way to remember the formula without the fractions in $a,b$. Write the same polynomials in descending powers,
+\[
+ P_n(x)=x^{n+1}A_n(1/x),\qquad
+ Q_n(x)=(2x+1)^n B_n(1/(2x+1)).
+\]
+There are no poles here. In the first sum each permutation contributes a power $x^v$ with $v\geq 2$ for $n\geq 1$, and in the second the excess length is at most $n$. We have $P_0(x)=x$ and $Q_0(x)=1$.
+
+\begin{prop}
+For every choice of cycle weights we have
+\[
+  Q_n(x)=P_n(x+1)-P_n(x),\qquad
+  P_n(N)=Q_n(0)+Q_n(1)+\ldots+Q_n(N-1)
+\]
+for each integer $N\geq 1$ in the second formula.
+\end{prop}
+
+\begin{proof}
+Put $h=1/(2x+1)$ in the sign count. Then $a=(x+1)h$ and $b=xh$. Cancel $h^n$ to get the first identity. The second follows by telescoping since $P_n(0)=0$.
+\end{proof}
+
+Think of a staircase. The ordinary moments give the heights, and the signed moments give the differences between successive heights. For instance, for any centered input of variance $1$ the second moments give
+\[
+ P_2(x)=x^3,\qquad Q_2(x)=3x^2+3x+1,\qquad
+ 1+7+19+37=4^3 .
+\]
+Thus to recover the ordinary answer from the signed one we only have to add up the values of a polynomial. This brings us to the original use of Bernoulli numbers.
+
+Define the Bernoulli polynomials by
+\[
+ \sum_{j\geq0} B_j^{\rm pol}(x)\frac{z^j}{j!}
+       =\frac{ze^{xz}}{e^z-1}.
+\]
+The superscript distinguishes them from the signed moment polynomials. At $x=0$ we have $B_j^{\rm pol}(0)=B_j$. Taking the difference of the series at $x+1$ and $x$ gives $ze^{xz}$. Thus the difference of the polynomials of order $j+1$ is $(j+1)x^j$. This is the entire proof of the usual formula for sums of powers.
+
+\begin{thm}
+The passage from ordinary to signed moments is invertible in every order. More precisely, if $B_n(h)=\sum_j b_j h^{2j}$, then
+\[
+ P_n(x)=\sum_j 2^{n-2j} b_j
+  \frac{B_{n+1-2j}^{\rm pol}(x+1/2)-B_{n+1-2j}^{\rm pol}(1/2)}{n+1-2j}.
+\]
+Thus the same Bernoulli polynomials work for all input laws.
+\end{thm}
+
+\begin{proof}
+We have $Q_n(x)=\sum_j b_j(2x+1)^{n-2j}$. Take the difference of the proposed right hand side to recover exactly this polynomial. Both sides vanish at $0$ and a polynomial with zero difference is constant.
+\end{proof}
+
+For a quick application, take $n\geq2$. Write $A_n(h)=a_0+a_1h^2+\ldots$ and $B_n(h)=b_0+b_1h^2+\ldots$. By expanding the top 2 terms of the difference around $x+1/2$ we get
+\[
+ b_0=\frac{n+1}{2^n}a_0,\qquad
+ b_1=\frac{n(n-1)}6 b_0+\frac{n-1}{2^{n-2}}a_1.
+\]
+We will see that just the relation $b_1=n(n-1)b_0/6$ in each order singles out the uniform laws.
+
+\section{Why the uniform law cancels}
+We know that the uniform law gives $A_n(0)=A_n(1)$. Already in order $4$ there is a cancellation between 2 quite different kinds of permutations. For the centered uniform of width $1$ the positive genus terms give
+\[
+            5r_4+r_2^2=-\frac{5}{720}+\frac{1}{144}=0.
+\]
+Let us draw the permutations which give this identity. Take $X$ uniform on $[-1/2,1/2]$. Every odd cycle has weight zero by symmetry. Of the $24$ permutations of $4$ letters this leaves just $9$, namely $3$ pairings and $6$ cycles of length $4$. To work with integers, multiply the weight of each permutation by $720$. We get
+\[
+       720r_2^2=720\left(\frac1{12}\right)^2=5,\qquad
+       720r_4=720\left(-\frac1{720}\right)=-1.
+\]
+We draw a pair as a segment and a longer cycle with arrows. The green permutations have genus $0$ and the red ones have genus $1$. In the last row we reverse all the arrows of the middle row.
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\foreach \x/\y/\a/\b/\c/\d/\g in {
+ 0/0/1/2/3/4/0, 5/0/1/3/2/4/1, 10/0/1/4/2/3/0,
+ 0/1/1/2/3/4/0, 5/1/1/2/4/3/1, 10/1/1/3/2/4/1,
+ 0/2/1/4/3/2/1, 5/2/1/3/4/2/1, 10/2/1/4/2/3/1}{
+\begin{scope}[shift={(\x,{-4.83*\y})}]
+\ifnum\g=0 \colorlet{ink}{green!52!black}\else \colorlet{ink}{red!78!black}\fi
+\draw[gray!60] (0,0) circle (1.39);
+\foreach \i in {1,...,4}{
+ \coordinate (P\i) at ({225-90*\i}:1.39);
+ \node at ({225-90*\i}:1.78) {$\i$};
+}
+\ifnum\y=0
+ \draw[very thick,ink] (P\a)--(P\b) (P\c)--(P\d);
+ \node at (0,-1.98) {$(\a\,\b)(\c\,\d)$\quad\textcolor{ink}{$g=\g$}};
+\else
+ \foreach \i/\j in {\a/\b,\b/\c,\c/\d,\d/\a}
+   \draw[very thick,ink,->,shorten >=3pt] (P\i)--(P\j);
+ \node at (0,-1.98) {$(\a\,\b\,\c\,\d)$\quad\textcolor{ink}{$g=\g$}};
+\fi
+\foreach \i in {1,...,4}{\fill (P\i) circle (1.9pt);}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Look at the $2$ squares on the left. They have exactly the same edges. Why do we discard the second one? The first follows the circular order $\gamma=(1\,2\,3\,4)$, whereas the second goes backwards. For $\sigma=\gamma^{-1}$ we have
+\[
+       \sigma^{-1}\gamma=\gamma^2=(1\,3)(2\,4),\qquad
+       2g_A(\sigma)=5-1-2=2.
+\]
+Thus even a square can have genus $1$. No higher genus is possible on $4$ letters, since $\sigma$ and $\sigma^{-1}\gamma$ have at least one cycle each, so that $2g_A\leq 5-1-1=3$. Adding the green terms and then the red ones gives
+\[
+      720 A_4(h)=\textcolor{green!52!black}{(5+5-1)}
+               +h^2\textcolor{red!78!black}{(5-1-1-1-1-1)}=9.
+\]
+The single crossing pairing cancels all $5$ discarded cycles. For every $h$ we are left with $9/720=1/80$, exactly the fourth moment of $X$.
+
+In higher orders several positive genera can occur. To separate them we need a generating function.
+
+Let us first see what we are aiming at, with $6$ letters. For the centered uniform of width $1$ put $a=1/12$, $b=-1/720$ and $c=1/30240$. These are the weights for cycles of lengths $2,4,6$. All odd lengths have weight zero.
+\[
+\begin{array}{|c|r|r|r|l|}
+ \hline
+  g & (2,2,2)&(2,4)&(6)&\text{Total weight}\\
+\hline
+  0&5&6&1&5a^3+6ab+c=1/448\\
+  1&10&60&35&10a^3+60ab+35c=0\\
+  2&0&24&84&24ab+84c=0\\
+\hline
+\end{array}
+\]
+In each of the last 2 rows the weights add up to zero. Even before computing the entries we know that the 2 rows add up to zero \emph{together}, by the fixed point theorem. What makes them vanish separately?
+
+\medskip
+{\em Counting one cycle type at a time.} Our main input from enumeration is a formula of Stanley \cite{stanley}, Theorem 3.1. We spell it out so that it can also be used to compute the table. The cycle type $\lambda$ lists the lengths of the cycles, with repetitions. Put
+\[
+              z_\lambda=\prod_{j\geq1} j^{m_j}m_j!
+\]
+if the length $j$ occurs $m_j$ times. Thus $n!/z_\lambda$ permutations have this type. We divide by the rotations of the cycles and the permutations of equal-sized cycles. Stanley's formula in coefficient form is
+\[
+ \sum_{\sigma\text{ of type }\lambda}x^{\#(\sigma^{-1}\gamma)}
+   =\frac{n!}{z_\lambda}[w^{n+1}](1+w)^x
+               \prod_{j\in\lambda}\big((1+w)^j-1\big).
+\]
+To translate Stanley's formula let $E$ shift $x$ backwards by one. His polynomial in $E$ is $g(E)$, where $g(t)=\prod_{j\in\lambda}(1-t^j)/(1-t)$, with just one denominator. Write the falling factorial of length $n$ starting at $x+n-1$ as $n![w^n](1+w)^{x+n-1}$. The shift then acts by multiplication by $(1+w)^{-1}$. In particular the denominator contributes $(1+w)/w$, so that
+\[
+ (1+w)^{x+n-1}g\big((1+w)^{-1}\big)
+       =\frac{(1+w)^x}{w}\prod_{j\in\lambda}\big((1+w)^j-1\big).
+\]
+This explains the extraction in degree $n+1$. Taking inverses does not change a cycle type.
+
+For example there are $120$ cycles of length $6$. The formula distributes them as follows,
+\[
+         120\left(\binom{x+6}{7}-\binom{x}{7}\right)=x^6+35x^4+84x^2 .
+\]
+We must include one more factor $x$ for the cycle itself. This gives the last numerical column of the table since the full power of $x$ is $7-2g$.
+
+\begin{lem}
+With $M$ the exponential moment series of the input, we have
+\[
+ \frac{P_n(x)}{n!}=[w^{n+1}z^n]
+       \left((1+w)\frac{M((1+w)z)}{M(z)}\right)^x
+\]
+for every $n\geq 0$, as a polynomial identity in $x$.
+\end{lem}
+
+\begin{proof}
+For each cycle of length $j$ we need the extra factor $xr_j$, to count the cycle and give it its weight. Mark its length with $z^j$. In summing Stanley's formula over all cycle types the contribution of the cycles of length $j$ becomes
+\[
+ \sum_{m\geq0}\frac{1}{m!}
+     \left(\frac{xr_jz^j}{j}\big((1+w)^j-1\big)\right)^m .
+\]
+Multiply these exponentials, use $\sum r_j z^j/j=\log M(z)$ and keep the factor $(1+w)^x$. This gives the formula for $n\geq1$. For $n=0$ both sides equal $x$.
+\end{proof}
+
+\medskip
+{\em A small Bernoulli calculation.} For $u$ put
+\[
+            D(z)=\frac{z}{1-e^{-z}}
+                 =1+\frac z2+\frac{z^2}{12}-\frac{z^4}{720}+\ldots .
+\]
+The next identity belongs to the classical formulas for Bernoulli polynomials of higher order, also called N{\o}rlund polynomials. We give a short proof because it accounts for the simplification in the whole argument.
+
+\begin{lem}
+For an integer $k\geq1$ and a variable $y$ we have
+\[
+            [z^{k-1}]e^{yz}D(z)^k=\binom{y+k-1}{k-1}.
+\]
+In particular the coefficient of $z^{k-1}$ in $D(z)^k$ is always $1$.
+\end{lem}
+
+\begin{proof}
+Direct differentiation gives $D^2=(1+z)D-zD'$. Put $f=e^{yz}D^k$. Multiplication by $e^{yz}D^{k-1}$ gives
+\[
+        e^{yz}D^{k+1}=(1+z+yz/k)f-zf'/k.
+\]
+Take the coefficient of $z^k$. The terms from $f$ and $-zf'/k$ cancel. We are left with $1+y/k$ times the preceding answer. The first answer is $1$, so multiplication proves the lemma.
+\end{proof}
+
+There is an amusing interpretation. Write $c(k,l)$ for the number of permutations of $k$ letters with $l$ cycles. Inserting a new letter either starts a new cycle or puts the letter after one of the old letters. Hence $\sum_l c(k,l)y^l=y(y+1)\ldots(y+k-1)$. Comparing powers of $y$ in the lemma gives
+\[
+             [z^{k-l}]D(z)^k=\frac{(l-1)!}{(k-1)!}\,c(k,l),
+             \qquad 1\leq l\leq k .
+\]
+The even Bernoulli numbers starting at $B_2$ alternate in sign, yet these sums of products of them count ordinary permutations up to a factorial. We can now prove Theorem C from the introduction.
+
+\begin{thm}
+For the uniform law $u$ on $[0,1]$ we have, identically in $x$,
+\[
+             P_n(x)=\frac{x^{n+1}}{n+1}.
+\]
+Thus for $0\leq h\leq 1$ we have
+\[
+ A_n(h)=\frac{1}{n+1},\qquad B_n(h)=\int_0^1\left(\frac{1-h}{2}+hx\right)^n dx.
+\]
+The total weight at each positive genus vanishes in type $A$. In type $B$ the uniform interval shrinks to its midpoint as $h$ decreases to $0$.
+\end{thm}
+
+\begin{proof}
+Now $M(z)=(e^z-1)/z$. In the first lemma the expression being raised to the power $x$ is
+\[
+             \frac{e^{(1+w)z}-1}{e^z-1}
+                     =1+D(z)\frac{e^{wz}-1}{z}.
+\]
+Choose $k$ copies of the second term by the binomial formula. To get $w^{n+1}$ from $(e^{wz}-1)^k$ we have to take $z^{n+1}$ along with it. After division by $z^k$, what is missing to reach $z^n$ is exactly $z^{k-1}$. By the second lemma its coefficient in $D^k$ is $1$.
+
+Let $S(n+1,k)$ count partitions of $n+1$ letters into $k$ nonempty blocks. Since $(e^t-1)^k$ counts such blocks in a specified order, we obtain
+\[
+ (n+1)P_n(x)=\sum_{k=1}^{n+1} S(n+1,k)\,x(x-1)\ldots(x-k+1)=x^{n+1}.
+\]
+The last equality just colors $n+1$ letters with $x$ colors, grouping the letters that received the same color. This argument works for every positive integer $x$ and hence as a polynomial identity.
+
+Finally take the difference of $P_n$. With $a=(1+h)/2$ and $b=(1-h)/2$ we get
+\[
+                 B_n(h)=\frac{a^{n+1}-b^{n+1}}{(n+1)(a-b)}.
+\]
+This is the average of $t^n$ between $b$ and $a$, with the midpoint convention when they coincide.
+\end{proof}
+
+\medskip
+{\em Where did the terms go?} The proof gives a cancellation in pairs after regrouping. Fix a positive genus $g$ and put $d=n+1-2g$. The coefficient of $x^d$ in the sum above is
+\[
+         \sum_k (-1)^{k-d} S(n+1,k)c(k,d).
+\]
+So partition $n+1$ letters into $k$ blocks, and arrange the blocks in $d$ cycles. Find the smallest letter $a$ whose cycle contains at least 2 letters in total. If $a$ is alone in its block, merge that block with the next one in its cycle. Otherwise split its block into the singleton $\{a\}$ followed by the remaining letters of the block. For example, within one cycle we interchange
+\[
+           (\{1,4,6\},\{2,5\})\quad\longleftrightarrow\quad
+           (\{1\},\{4,6\},\{2,5\}).
+\]
+Each cycle keeps its letters, so the same $a$ is selected the next time. The number of cycles stays put, the number of blocks changes by one, and the sign reverses. There is always such an $a$ unless $d=n+1$. The sole survivor then has all letters in separate cycles.
+
+This pairs objects in the Stirling sum. A cancellation directly on the original weighted permutations would be particularly interesting. We return to this point in Section 8.
+
+For an arbitrary interval the same vanishing follows by scaling and translation. In the first lemma, translation by $c$ multiplies the series by $e^{cxwz}$. Thus it replaces $P_n$ by $\sum_{j=0}^n\binom nj(cx)^{n-j}P_j(x)$ and preserves the asserted single power of $x$. Conversely we have the following test.
+
+\begin{prop}
+A real law with all moments is uniform on an interval, possibly a point, if and only if the total weight of the permutations of genus $1$ vanishes in every order.
+\end{prop}
+
+\begin{proof}
+One direction follows from the preceding theorem and the change of interval. In the other direction the genus $1$ sum in order $n$ involves $r_n$ with a strictly positive coefficient for every $n\geq 3$. Indeed the cycle $(1\,3\,2\,4\,5\,\ldots\,n)$, with the tail omitted when $n=3$, has genus $1$. Its complement $\sigma^{-1}\gamma$ moves only 3 letters and is a $3$-cycle. All other terms apart from the $n$-cycles involve only shorter cycles. Hence $r_1$ and $r_2$ determine all the weights by induction. Match them with the uniform having the prescribed mean and variance.
+\end{proof}
+
+The same induction shows that equality of all $A_n(h)$ at any 2 distinct values $h\geq0$ forces an interval law. Indeed the coefficient of $r_n$ is a strictly increasing sum of powers on this half-line for $n\geq3$, by the same $n$-cycle. This also proves the signed test at the end of Section 5.
+
+\section{Miki's identity and primes}
+For a centered uniform of width $1$ the odd cycle weights vanish. In order $n=2m$ write $\tau=\sigma^{-1}\gamma$ as before. The exponent $\#\sigma+\#\tau$ is odd and at least $3$, so the largest possible genus is $m-1$. There are only 2 possibilities at this genus,
+\[
+ \begin{array}{|c|c|c|}
+ \hline
+ &\#\sigma&\#\tau\\
+ \hline
+ \text{One long cycle}&1&2\\
+ \text{A pair of cycles}&2&1\\
+ \hline
+\end{array}
+\]
+Thus there is a quadratic identity for Bernoulli numbers in the last row of every table like the one for $6$ letters. Which identity is it?
+
+\begin{thm}
+For even $n\geq4$ the cancellation at genus $n/2-1$ is precisely Miki's identity
+\[
+  \sum_{\substack{2\leq j\leq n-2\\ j\ {\rm even}}}
+       \left(\binom nj-1\right)\frac{B_j B_{n-j}}{j(n-j)}
+             =-2H_n\frac{B_n}{n},
+\]
+where $H_n=1+1/2+\ldots+1/n$ is the harmonic number.
+\end{thm}
+
+\begin{proof}
+We will determine how many permutations occur in each of the 2 lines. Write $L=\log(1+w)$. For even $j$ with $0\leq j\leq n$ we need
+\[
+\begin{aligned}
+ {}[w^{n+1}](1+w)^jL&=\frac{1}{(n+1)\binom nj},\\
+ [w^{n+1}](1+w)^jL^2/2&=\frac{H_j-H_{n-j}}{(n+1)\binom nj}.
+\end{aligned}
+\]
+Here $H_0=0$. Both follow by taking the coefficients of $x$ and $x^2$ in
+\[
+       \binom{x+j}{n+1}=\frac{1}{(n+1)!}\prod_{i=0}^n(x+j-i).
+\]
+One factor is $x$. To obtain the linear coefficient we multiply all the other constants. For the quadratic coefficient we also have to sum their reciprocals. This is how the harmonic numbers enter.
+
+For a single cycle use the coefficient of $x^2$ in Stanley's formula. Its count is
+\[
+ (n-1)![w^{n+1}]\big((1+w)^n-1\big)L^2/2
+                =\frac{2(n-1)!}{n+1}H_n.
+\]
+Next count 2 cycles of lengths $j,n-j$, distinguishing the first one, with $j$ even. The coefficient of $x$ gives
+\[
+ \begin{aligned}
+ &\frac{n!}{j(n-j)}[w^{n+1}]
+     \big((1+w)^j-1\big)\big((1+w)^{n-j}-1\big)L\\
+ &\hspace{35mm}=\frac{2n!}{(n+1)j(n-j)}
+                 \left(1-\frac1{\binom nj}\right).
+ \end{aligned}
+\]
+When the lengths agree, distinguishing the first cycle cancels the $2!$ in $z_\lambda$. When we sum over all $j$ each permutation in the second line is counted twice, whether the lengths agree or not.
+
+Multiply the first count by $B_n/n!$. Multiply the second by $B_j B_{n-j}/(j!(n-j)!)$, sum and divide by $2$. By Section 6 the results add to zero. Clearing the common denominator $n+1$ gives the formula.
+\end{proof}
+
+Miki proved the identity in 1978 \cite{miki}. See also Gessel \cite{gessel} for a proof using Stirling numbers and related identities. Here the factor $\binom nj-1$ and the harmonic number have separate counting explanations. In order $6$ for instance the first formula gives
+\[
+                 \frac{2\cdot 120}{7}\cdot\frac{49}{20}=84 .
+\]
+The second gives $24$ for each of $j=2,4$. For the centered uniform of width $1$ the cancellation reads $24r_2r_4+84r_6=24(1/12)(-1/720)+84/30240=0$. At lower positive genera more cycles are possible and we get higher products of Bernoulli numbers.
+
+\medskip
+{\em Forgetting the weights.} One can extract information about the number of permutations without keeping any Bernoulli numbers in the answer. We start with the prime $2$. Take the uniform on $[-1,1]$ so that the cycle weights in even orders are
+\[
+ a_j=\frac{2^{2j}B_{2j}}{(2j)!},\qquad
+ a_1=\frac13,\quad a_2=-\frac1{45},\quad a_3=\frac2{945},\quad a_4=-\frac1{4725}.
+\]
+All denominators displayed are odd. For such fractions we can compute modulo $2$ simply by keeping the parity of the numerator.
+
+\begin{prop}
+Among permutations of $2m$ letters all of whose cycles have lengths $2,4,8,16,\ldots$, the number of noncrossing ones is odd. The number of any given positive genus is even.
+\end{prop}
+
+\begin{proof}
+Put $f(z)=1+\sum_{j\geq 1}a_jz^{2j}=z\coth z$. The elementary differential equation $zf'=f+z^2-f^2$ gives
+\[
+       (2j+1)a_j=[j=1]-\sum_{i=1}^{j-1}a_i a_{j-i}.
+\]
+By induction every denominator is odd. Modulo $2$ all paired terms disappear. For odd $j>1$ we get zero, and for even $j$ we get $a_j=a_{j/2}^2$. Starting with $a_1=1/3$, the odd numerators occur exactly at $j=1,2,4,8,\ldots$.
+
+Now reduce the genus sums modulo $2$. A permutation contributes one precisely when all its cycle lengths are on the list. At positive genus the sum is zero. At genus zero it is the ordinary even moment $1/(2m+1)$, which is odd in this arithmetic.
+\end{proof}
+
+For $6$ letters the columns for $(2,2,2)$ and $(2,4)$ in the table in Section 6 give the counts $11,70,24$. The column of $6$-cycles is omitted because $6$ is not a power of $2$.
+
+There is also a simple observation for odd primes. This time the cycle lengths allowed in the conclusion are as large as possible.
+
+\begin{prop}
+For an odd prime $p$, the number of $(p-1)$-cycles of any fixed positive genus is divisible by $p$.
+\end{prop}
+
+\begin{proof}
+Take $D(z)$ from Section 6. The coefficient of $z^j$ in $1/D(z)$ is $(-1)^j/(j+1)!$. Through degree $p-2$ these fractions have denominators prime to $p$, and the same is true of $D$ by series inversion. In degree $p-1$ the product $D\cdot(1/D)=1$ gives
+\[
+             p[z^{p-1}]D(z)=-\frac1{(p-1)!}\quad\text{modulo }p .
+\]
+This is nonzero. Multiply the uniform cancellation in order $p-1$ by $p$ and reduce modulo $p$. All products of shorter cycles disappear, leaving just the count in the statement times the displayed nonzero number.
+\end{proof}
+
+For instance the $120$ cycles of length $6$ split as $1,35,84$ in genera $0,1,2$. The last 2 numbers are multiples of $7$. This time we used the column which had to be left out in the parity test.
+
+\medskip
+{\em Counting once more.} What happens if we divide the counts by $p$ and try the same test again? This time the answer depends on the numerators of Bernoulli numbers.
+
+Write $C_g$ for the number of $(p-1)$-cycles of genus $g$. We will use the formula of Zagier \cite{zagier}, see also Stanley \cite{stanley},
+\[
+          C_g=\frac{c(p,p-1-2g)}{\binom p2}.
+\]
+Indeed for a single cycle of length $n$, the polynomial in Stanley's formula in Section 6 is
+\[
+ \frac{x(x+1)\ldots(x+n)-x(x-1)\ldots(x-n)}{n(n+1)}.
+\]
+Take $n=p-1$ and read off the coefficient of $x^{n-2g}$. In particular our cancellation proves that $p^2$ divides $c(p,k)$ for even $k$ between $2$ and $p-3$. At $k=2$ we have $c(p,2)=(p-1)!H_{p-1}$. This gives Wolstenholme's theorem, that the numerator of $H_{p-1}$ is divisible by $p^2$ for every prime $p\geq5$.
+
+An odd prime $p$ is called irregular if it divides the numerator of some $B_{2g}$ with $2\leq2g\leq p-3$. The following is the congruence of Glaisher \cite{glaisher}, in the form recalled by Howard \cite{howard}, translated into a statement about genus. We include the calculation because it uses the same series $D$ as the uniform cancellation.
+
+\begin{prop}
+For a prime $p\geq5$ and $1\leq g\leq(p-3)/2$ we have
+\[
+            \frac{C_g}{p}=-\frac{2g+1}{2g}B_{2g}\quad\text{modulo }p.
+\]
+Thus $p$ is irregular exactly when some positive genus occurring among the $(p-1)$-cycles has a count divisible by $p^2$.
+\end{prop}
+
+\begin{proof}
+Put $d=2g+1$ and $k=p-d$. By the coefficient identity for Stirling numbers in Section 6,
+\[
+ c(p,k)=\frac{(p-1)!}{(k-1)!}[z^d]D(z)^p,\qquad
+ \log D(z)=\frac z2-\sum_{j\geq1}\frac{B_{2j}z^{2j}}{2j(2j)!}.
+\]
+The second formula follows from $D(z)=e^z/M_u(z)$. All denominators through degree $d\leq p-2$ are prime to $p$. Compute $D^p=\exp(p\log D)$ modulo $p^3$. The linear term in $p$ has no contribution in odd degree $d>1$. In the quadratic term we must multiply $z/2$ by the term of degree $2g$. Thus
+\[
+          [z^d]D(z)^p=-\frac{p^2B_{2g}}{4g(2g)!}\quad\text{modulo }p^3.
+\]
+The factorial ratio reduces to $(-1)^d d!=-d!$ modulo $p$. Dividing by $p\binom p2$ now gives the assertion.
+\end{proof}
+
+For example, $B_{32}=-7709321041217/510$ has numerator divisible by $37$. Thus $37^2$ divides the number of $36$-cycles of genus $16$.
+
+\section{The largest exponential and the zeta function}
+The numbers $1,1/2,\ldots,1/N$ are the first $N$ moments of the uniform law on $[0,1]$, starting in order $0$. Their sum is the harmonic number $H_N$. Here is a third appearance. Start $N$ independent clocks, each ringing once after an exponential time of mean $1$. How long do we have to wait for the last clock to ring?
+
+The minimum of $N$ such waiting times is exponential of rate $N$, since the probability that none has rung by time $t$ is $e^{-Nt}$. After the first ring the other $N-1$ clocks start afresh. Indeed $P(E>s+t\mid E>s)=e^{-t}$. The independent exponential waiting times left over have a joint law which does not depend on the first time or on the clock that rang. Thus the successive spacings are independent, with rates $N,N-1,\ldots,1$. This is the exponential case of the representation of R\'enyi \cite{renyi}.
+
+\begin{prop}
+Let $W_N$ be the largest of $N$ independent exponentials of mean $1$. Then
+\[
+          W_N\ \overset{\rm law}{=}\ E_1+\frac{E_2}{2}+\ldots+\frac{E_N}{N},
+       \qquad
+          k_n(W_N)=(n-1)!\sum_{j=1}^N\frac1{j^n}
+\]
+where the $E_j$ on the right are independent exponentials of mean $1$.
+\end{prop}
+
+\begin{proof}
+Add the spacings in reverse order. For the second formula use the scaling of cumulants and $k_n(E_j)=(n-1)!$.
+\end{proof}
+
+The mean is $H_N$ and tends to infinity. But already the variance is bounded by the convergent sum $1+1/4+1/9+\ldots$. To get a limit, we simply subtract the mean. Write $\gamma_0=\lim_N(H_N-\log N)$ for Euler's constant. For each fixed $x$, eventually
+\[
+ P(W_N-H_N\leq x)=(1-e^{-x-H_N})^N
+                    \longrightarrow \exp(-e^{-x-\gamma_0}).
+\]
+This is the centered Gumbel law. Equivalently the limit has the law of $Z=-\log E-\gamma_0$ for one exponential variable $E$ of mean $1$.
+
+\begin{prop}
+The centered Gumbel variable and its type $A$ image satisfy
+\[
+          k_n(Z)=(n-1)!\zeta(n),\qquad \kappa_n(Z^A)=\zeta(n)
+\]
+for all integers $n\geq2$. Both first cumulants vanish.
+\end{prop}
+
+\begin{proof}
+Write $Z_N=W_N-H_N$. For $|z|<1$ we have
+\[
+ \log M_{Z_N}(z)=\sum_{j=1}^N\left(-\frac zj-\log(1-z/j)\right)
+       =\sum_{n\geq2}\frac{z^n}{n}\sum_{j=1}^N\frac1{j^n}.
+\]
+The right hand side converges absolutely and uniformly for $|z|\leq r<1$, since each inner sum is at most $\zeta(2)$. In particular $E(e^{r|Z_N|})$ is uniformly bounded, by adding the moment generating functions at $r$ and $-r$. We may pass to all the moments in the limit. This proves the first assertion.
+
+We must still establish existence on the free side. Each centered summand $(E_j-1)/j$ has a type $A$ image, a translated and rescaled Marchenko-Pastur law. Thus each finite sum has an image by free addition. Its free cumulants are bounded by $2$ in absolute value, uniformly in $N$, since $\zeta(2)<2$. The moments are bounded in absolute value by $8^n$, using at most $4^n$ terms of size at most $2^n$. All these measures are therefore supported on $[-8,8]$. Take a weakly convergent subsequence. The limiting moments have the required free cumulants, and they determine the measure by compact support.
+\end{proof}
+
+For example, without knowing the density of $Z^A$ we know its first few moments.
+\[
+ \begin{array}{|c|c|c|}
+ \hline
+ n&m_n(Z)&m_n(Z^A)\\
+ \hline
+ 1&0&0\\
+ 2&\zeta(2)&\zeta(2)\\
+ 3&2\zeta(3)&\zeta(3)\\
+ 4&6\zeta(4)+3\zeta(2)^2&\zeta(4)+2\zeta(2)^2\\
+ \hline
+\end{array}
+\]
+In particular $\zeta(3)$ itself occurs as a third centered moment. The odd zeta values are here from the beginning. They disappear the moment we subtract an independent copy.
+
+\medskip
+{\em The difference of the winners.} Let $Z'$ be an independent copy of $Z$. With $E,E'$ independent exponentials of mean $1$, we have
+\[
+ L=Z-Z'\ \overset{\rm law}{=}\ \log(E'/E),\qquad
+ P(L\leq x)=\int_0^\infty(1-e^{-te^x})e^{-t}\,dt=\frac{e^x}{1+e^x}.
+\]
+This is the logistic law. We can make it from a single uniform variable $U$ on $[0,1]$ by taking $\log(U/(1-U))$. By independence its odd cycle weights vanish and
+\[
+              r_{2j}(L)=2\zeta(2j).
+\]
+What does this have to do with the uniform law whose cycle weights we have been studying? We give the short trigonometric calculation, including the product formula.
+
+\begin{lem}
+With $V$ uniform on $[-\pi,\pi]$, one has
+\[
+            M_V(iz)=\frac{\sin(\pi z)}{\pi z}
+                  =\prod_{k=1}^\infty(1-z^2/k^2)
+\]
+and $M_L(z)M_V(iz)=1$ near $0$.
+\end{lem}
+
+\begin{proof}
+The first equality is integration. To see Euler's product, take an odd integer $q=2m+1$. Expand $(\cos t+i\sin t)^q$ and take imaginary parts. After dividing by $q\sin t$ we have a polynomial of degree at most $m$ in $\sin^2t$, with constant term $1$ and $m$ distinct roots $\sin^2(k\pi/q)$, $1\leq k\leq m$. Thus
+\[
+       \frac{\sin(qt)}{q\sin t}
+           =\prod_{k=1}^m\left(1-\frac{\sin^2 t}{\sin^2(k\pi/q)}\right).
+\]
+Take $t=\pi z/q$. Each fraction tends to $z^2/k^2$. For real $z$ in a bounded interval it is at most $\pi^2z^2/(4k^2)$, since $\sin(k\pi/q)\geq2k/q$. This bounds the tails uniformly and proves the product, which suffices near zero.
+
+Taking logarithms there gives $-\sum_{j\geq1}\zeta(2j)z^{2j}/j$. But the cycle weights of $L$ give $\log M_L(z)=\sum_{j\geq1}\zeta(2j)z^{2j}/j$, as wanted.
+\end{proof}
+
+We can now prove Theorem D from the introduction.
+
+\begin{thm}
+Let $Z,Z'$ be independent centered Gumbel variables and let $V$ be uniform on $[-\pi,\pi]$. The type $A$ image of $Z$ exists and
+\[
+       \kappa_n(Z^A)=\zeta(n),\qquad r_n(Z-Z')=|r_n(V)|
+\]
+for every $n\geq2$. All the first cumulants vanish.
+\end{thm}
+
+\begin{proof}
+The proposition on centered maxima gives the first assertion. Put $L=Z-Z'$. Comparing the coefficients of $z^{2j}$ in $\log M_V(iz)=-\log M_L(z)$ gives
+\[
+       r_{2j}(V)=(-1)^{j-1}2\zeta(2j),\qquad
+       r_{2j}(L)=|r_{2j}(V)|.
+\]
+In odd orders both weights vanish by symmetry.
+\end{proof}
+
+Using the interval length $2\pi$ in the Bernoulli formula also gives Euler's evaluation
+\[
+     \zeta(2j)=\frac{(-1)^{j-1}(2\pi)^{2j}B_{2j}}{2(2j)!}.
+\]
+For $j=1,2,3$ this gives $\pi^2/6,\pi^4/90,\pi^6/945$. For a probabilistic approach to this evaluation see Ta and Pham Van \cite{ta}. The free law obtained from $L$ has
+\[
+                R_{L^A}(z)=(\log M_L)'(z)=\frac1z-\pi\cot(\pi z).
+\]
+Thus $L^A$ is precisely the law of the L\'evy area of the free Brownian bridge in the normalization of Ortmann \cite{ortmann}. Indeed his free cumulants are $2\zeta(n)$ in even orders and zero in odd orders. Here we obtained the same law by subtracting the winners of 2 independent races and passing to noncrossing permutations.
+
+\medskip
+{\em A fair coin.} The signs in Euler's formula allow us to turn the cancellation at fixed genus into a statement about probabilities. Fix $2m$ letters and choose a permutation with only even cycles, with probability proportional to
+\[
+                  \prod_{C\text{ cycle}}2\zeta(|C|).
+\]
+There are only finitely many permutations, and all these weights are positive.
+
+\begin{thm}
+Condition on any positive genus which occurs. The probability of an even number of cycles is exactly $1/2$, and the probability of an odd number is also $1/2$.
+\end{thm}
+
+\begin{proof}
+If the lengths are $2j_1,\ldots,2j_k$, the sign of the product is $(-1)^{(j_1-1)+\ldots+(j_k-1)}=(-1)^{m-k}$. Thus the difference of the 2 total weights, up to $(-1)^m$, is exactly the uniform genus sum. It vanishes by Section 6.
+\end{proof}
+
+For $4$ letters and genus $1$, the single crossing pairing has weight $(2\zeta(2))^2$. There are $5$ long cycles of weight $2\zeta(4)$ each. Our fair coin says
+\[
+                       4\zeta(2)^2=10\zeta(4).
+\]
+At the highest genus in order $n\geq4$ even, Miki's identity takes the form
+\[
+ \sum_{\substack{2\leq j\leq n-2\\ j\ {\rm even}}}
+       \left(1-\frac{1}{\binom nj}\right)\frac{\zeta(j)\zeta(n-j)}{j(n-j)}
+                   =H_n\frac{\zeta(n)}{n}.
+\]
+This follows at once on putting Euler's evaluations into Section 7. The terms on both sides are now positive.
+
+We still have a combinatorial question. The split and merge in Section 6 came after a change of objects. On the permutations themselves, one might try to decorate a cycle of length $j$ by a sign and a positive integer $k$ carrying weight $k^{-j}$, expanding the $2\zeta(j)$.
+
+\begin{question}
+Can one pair the decorated permutations at each positive genus, reversing the parity of the number of cycles and preserving total weight, possibly after a further subdivision of the decorations?
+\end{question}
+
+Already in order $4$ a subdivision is necessary. Giving the 2 cycles of the crossing pairing the labels $1,2$ produces weight $1/4$. No single $4$-cycle with an integer label $k$ has $k^{-4}=1/4$. The question is to find a subdivision dictated by the cycles themselves.
+
+\section{Removing multiples of a prime}
+Suppose that in Euler's sum we cross out the terms with even denominators. In order $2j$ the sum that remains is $(1-2^{-2j})\zeta(2j)$. What has happened to the uniform variable?
+
+For the moment work at width $1$. Let $X$ be uniform on $[-1/2,1/2]$. Cut the interval into $q$ equal pieces. Choose a piece uniformly, take its center and add an independent uniform displacement within the piece. In formulas,
+\[
+       X\ \overset{\rm law}{=}\ D_q+\frac{X'}q,\qquad
+       D_q=\frac{J-(q-1)/2}{q},\qquad J\text{ uniform on }\{0,\ldots,q-1\},
+\]
+where $X'$ is an independent copy of $X$. Taking cumulants gives $r_n(D_q)=(1-q^{-n})r_n(X)$. Thus removing the multiples of $q$ in the even zeta sums gives a discrete uniform law, after the same change of scale. For $q=2$ this is simply a fair choice between $-1/4$ and $1/4$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\foreach \q/\y/\col in {2/1.05/bluecurve,3/0/tealcurve,5/-1.05/plumcurve}{
+\node[left,\col] at (-.3,\y) {$q=\q$};
+\fill[\col!10] (0,\y-.12) rectangle (8,\y+.12);
+\draw[\col] (0,\y)--(8,\y);
+\foreach \k in {0,...,\q}{\draw[thick,\col] ({8*\k/\q},\y-.12)--({8*\k/\q},\y+.12);}
+\foreach \k in {1,...,\q}{\fill[\col] ({8*(\k-.5)/\q},\y) circle(2.1pt);}}
+\node[below] at (0,-1.23) {$-1/2$};\node[below] at (8,-1.23) {$1/2$};
+\end{tikzpicture}
+\end{center}
+The dots are the values of $D_q$. The little interval centered at each dot is what we fill in by adding $X'/q$. This picture also explains why the cumulants of a discrete uniform carry the factor $q^n-1$ when the spacing is changed to $1$.
+
+\medskip
+{\em One prime or several.} Keeping the integers prime to $6$ differs from removing just the multiples of $6$. We must now delete the multiples of $2$ and the multiples of $3$, and restore those of $6$ once. If a centered variable $Y$ had the proposed cycle weights, the formula would force, with independence within each sum,
+\[
+                       Y+D_6\ \overset{\rm law}{=}\ D_2+D_3 .
+\]
+Indeed the weights on the left add to those on the right by inclusion and exclusion. The right hand side is bounded and hence determined by its moments. There is a problem at the rightmost point. On the right it has probability $1/6$. On the left $D_6$ alone uses up that probability. So $Y$ would have to be at its maximum with probability one.
+
+\begin{thm}
+Let $N\geq 2$. Prescribe zero odd cumulants and the following even cycle weights,
+\[
+ r_{2j}=\frac{2(-1)^{j-1}}{(2\pi)^{2j}}
+                    \sum_{\substack{k\geq1\\ \gcd(k,N)=1}}\frac1{k^{2j}} .
+\]
+These are the classical cycle weights of a probability law if and only if $N$ is a power of one prime $p$. That law is the centered grid $D_p$.
+\end{thm}
+
+\begin{proof}
+Write $S$ for the set of distinct prime factors of $N$. Inclusion and exclusion multiplies the old weight $r_n(X)$ in each even order by $\prod_{p\in S}(1-p^{-n})$. One prime gives the stated grid.
+
+Suppose $S$ has at least 2 elements. For a nonempty subset $T$ of $S$ put $q_T=\prod_{p\in T}p$. Using $1-q_T^{-n}$ for the multiplier of a grid, inclusion and exclusion gives
+\[
+       Y+\sum_{\substack{T\ne\emptyset\\ |T|\ {\rm even}}}D_{q_T}
+       \ \overset{\rm law}{=}\
+           \sum_{|T|\ {\rm odd}}D_{q_T}
+\]
+for any candidate $Y$. All the variables in a sum are independent. The identity follows first for cumulants, then for moments, then for laws by boundedness of the right side. In particular $Y$ is bounded as the grid sum on the left is bounded.
+
+The probability of reaching the largest possible value of a sum of independent bounded variables is the product of the corresponding probabilities. Indeed the essential upper endpoints add, by independence, and equality requires equality in each term. For $D_q$ this probability is $1/q$. Each prime $p$ occurs equally often on both sides, since toggling any other prime exchanges even and odd subsets containing $p$. Cancelling the grid probabilities forces $Y$ to be constant. Yet its variance is $\prod_{p\in S}(1-p^{-2})/12>0$.
+\end{proof}
+
+This is a probabilistic form of a cyclotomic fact. In the terminology of Billey and Swanson \cite{bs} the formal distribution comes from the cyclotomic polynomial $\Phi_N$, translated to its center and with spacing $1/N$. Their cumulant and positivity formulas give the same criterion. For instance $\Phi_6(x)=1-x+x^2$ would give masses $1,-1,1$. The argument with the largest point avoids even writing the polynomial.
+
+\medskip
+{\em Keeping the positive weights.} Try the same sieve on the logistic side, where all even weights are positive. Now any set of denominators works. For a set $I$ of positive integers take independent mean-one exponentials and form
+\[
+              L_I=\sum_{k\in I}\frac{E_k-E'_k}{k}.
+\]
+The series converges in mean square since $\sum 2/k^2<\infty$. The argument of Section 8, restricted to these indices, shows that both the classical law and its type $A$ image exist, with even cycle weights $2\sum_{k\in I}k^{-2j}$ and odd weights zero. The same choice of integers which gave a negative mass on the uniform side causes no difficulty here.
+
+For odd denominators, separate the even factors of the Euler product. We get
+\[
+        M_{L_{\rm odd}}(z)=\frac{M_L(z)}{M_L(z/2)}
+                  =\frac{1}{\cos(\pi z/2)},\qquad
+        R_{L_{\rm odd}^A}(z)=\frac{\pi}{2}\tan(\pi z/2).
+\]
+Up to scale this is the free tangent law of Ejsmont and Lehner \cite{el}. Splitting positive integers according to the number of factors $2$ now gives 2 parallel constructions,
+\[
+        X\ \overset{\rm law}{=}\ \sum_{j\geq0}\frac{D_2^{(j)}}{2^j},
+ \qquad L\ \overset{\rm law}{=}\ \sum_{j\geq0}\frac{L_{\rm odd}^{(j)}}{2^j},
+\]
+with independent copies in each series. On the left we read the binary digits of $X+1/2$, uniform on $[0,1]$. On the right we read the unique expression of a positive integer as a power of $2$ times an odd integer.
+
+\section{The exponential and the Gaussian}
+We come back to our exponential of mean $1$. So far we know where it goes when we delete crossing terms, but what happens if we only reduce their weights? Put $b_n=B_n(h)$ for the signed moments. We will obtain the following very simple recipe,
+\[
+           b_0=b_1=1,\qquad
+           (n+1)b_{n+1}=(2n+1)b_n+h^2 n^3 b_{n-1}.
+\]
+It is worth trying it before doing any analysis.
+\[
+\begin{array}{|c|c|c|c|}
+ \hline
+ n&h=0&\text{arbitrary }h&h=1\\
+\hline
+ 2&3/2&(3+h^2)/2&2\\
+ 3&5/2&(5+7h^2)/2&6\\
+ 4&35/8&(35+130h^2+27h^4)/8&24\\
+\hline
+\end{array}
+\]
+The outer columns are the moments of the arcsine on $[0,2]$ and of the exponential. For instance at $h=1/3$ the answer has a particularly simple density,
+\[
+                    3e^{-3x}(1-3x)^2,\qquad x>0 .
+\]
+Its integral is $1-2+2=1$ after the change of variable $t=3x$. The dip all the way to zero at $1/3$ is real. Here are the first 3 densities in the sequence $h=1,1/3,1/5$, drawn up to $x=3$ on the same scale.
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.56cm]
+\foreach \x/\q/\col in {0/1/bluecurve,5.05/3/tealcurve,10.1/5/plumcurve}{
+\begin{scope}[xshift=\x cm]
+\draw[->] (0,0)--(3.35,0);\draw[->] (0,0)--(0,5.55);
+\foreach \t in {1,2,3}{\draw (\t,0)--(\t,-.1);\node[below] at (\t,-.1){\small $\t$};}
+\node[left] at (0,\q){$\q$};
+\ifnum\q=1
+\draw[very thick,\col,domain=0:3,samples=60] plot (\x,{exp(-\x)});
+\node[\col] at (1.7,4.5) {$h=1$};
+\else
+\ifnum\q=3
+\draw[very thick,\col,domain=0:3,samples=121] plot (\x,{3*(exp(-1.5*\x)*(1-3*\x))^2});
+\node[\col] at (1.7,4.5) {$h=1/3$};
+\else
+\draw[very thick,\col,domain=0:3,samples=161] plot (\x,{5*(exp(-2.5*\x)*(1-10*\x+12.5*\x^2))^2});
+\node[\col] at (1.7,4.5) {$h=1/5$};
+\fi\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+For the exponential input the signed answer exists for every $h\geq0$. The Gaussian behaves quite differently. Here is what we will prove, with $N$ running over the positive integers.
+\[
+ \begin{array}{|l|c|c|}
+ \hline
+ \text{Input}&\text{Allowed }h\text{ in type }A&\text{Allowed }h\text{ in type }B\\
+ \hline
+ \text{Exponential}&0,\ 1/N&[0,\infty)\\
+ \text{Gaussian}&0,\ 1/N&0,\ 1\\
+ \hline
+\end{array}
+\]
+The reader interested mainly in the counting can go straight from the recurrence to the examples at the beginning of Section 11.
+
+\medskip
+{\em The 2 generating functions.}
+We turn to $e_1$, so that $r_j=1$ for every $j$. For $h>0$ we will need 2 parameters
+\[
+             d=\frac1h,\qquad m=\frac{1-h}{2h}.
+\]
+It is convenient to remove a dilation by $h$ in both answers. Write
+\[
+ S_d(s)=\sum_{n\geq 0}\frac{A_n(h)}{h^n}\frac{s^n}{n!},
+ \qquad T_m(s)=\sum_{n\geq 0}\frac{B_n(h)}{h^n}\frac{s^n}{n!}.
+\]
+For the moment we use only series near the origin. In particular any real exponent on a series with constant term one is allowed.
+
+\begin{prop}
+For the exponential law we have
+\[
+ \begin{aligned}
+ S_d(s)&=\frac1{1-s}\sum_{j\geq 0}\binom{d-1}{j}C_j
+                 \left(\frac{s}{(1-s)^2}\right)^j,\\
+ T_m(s)&=\frac1{1-s}\sum_{j\geq 0}\binom{m}{j}\binom{2j}{j}
+                 \left(\frac{s}{(1-s)^2}\right)^j .
+ \end{aligned}
+\]
+In particular the Catalan numbers and central binomial coefficients already distinguish the 2 series before we pass to the limit.
+\end{prop}
+
+\begin{proof}
+For the exponential $M(z)=1/(1-z)$, and the expression inside the power in the first lemma of Section 6 reduces to
+\[
+             \frac{(1+w)(1-z)}{1-z-wz}=1+\frac{w}{1-z-wz}.
+\]
+Introduce $F_N(s)=\sum_{n\geq0}P_n(N)s^{n+1}/n!$. To collect the terms $w^{n+1}z^n$, replace $w$ by $s/z$ and keep the coefficient of $z^{-1}$. In the term with $k$ factors $s/z$ this asks for the ordinary coefficient of $z^{k-1}$. Hence
+\[
+ \begin{aligned}
+ F_N(s)&=\sum_{k\geq1}\binom Nk s^k[z^{k-1}](1-s-z)^{-k}\\
+       &=\sum_{k\geq1}\binom Nk\binom{2k-2}{k-1}\frac{s^k}{(1-s)^{2k-1}} .
+ \end{aligned}
+\]
+Now $S_d=F_d/(ds)$. The difference formula of Section 5 gives $T_m=(F_{m+1}-F_m)/s$. Put $j=k-1$ and use $\binom{d}{j+1}/d=\binom{d-1}j/(j+1)$ for the first answer and Pascal's identity for the second.
+\end{proof}
+
+Denote by $\langle\,\cdot\,\rangle$ the average over $0\leq\theta\leq 2\pi$. We have
+\[
+ \left\langle(2+2\cos\theta)^j\right\rangle=\binom{2j}{j},
+ \qquad
+ \left\langle(1-\cos\theta)(2+2\cos\theta)^j\right\rangle=C_j.
+\]
+The first identity is the constant term of $(1+e^{i\theta})^j(1+e^{-i\theta})^j$, and the second follows by subtraction. Thus
+\[
+\begin{aligned}
+ S_d(s)&=(1-s)^{1-2d}
+   \left\langle(1-\cos\theta)(1+2s\cos\theta+s^2)^{d-1}\right\rangle,\\
+ T_m(s)&=(1-s)^{-2m-1}\sum_{j\geq 0}\binom mj^2s^{2j}.
+\end{aligned}
+\]
+For the second formula take the constant term of $(1+se^{i\theta})^m(1+se^{-i\theta})^m$. Both formulas are analytic for $|s|<1$, using the 2 binomial factors to specify the branches.
+
+\begin{prop}
+For $b_n=B_n(h)$ we have $b_0=b_1=1$ and
+\[
+              (n+1)b_{n+1}=(2n+1)b_n+h^2 n^3 b_{n-1}
+\]
+for $n\geq 1$. This holds also at $h=0$.
+\end{prop}
+
+\begin{proof}
+Put $p=2m+1=1/h$. The coefficients $v_j=\binom mj^2$ satisfy $(j+1)^2v_{j+1}=(m-j)^2v_j$. Equivalently $V=\sum v_js^{2j}$ satisfies $\partial^2 V=s^2(2m-\partial)^2 V$ with $\partial=s\,d/ds$. Inserting $V=(1-s)^p T_m$ gives
+\[
+ s(1-s^2)T_m''+(1-2ps-3s^2)T_m'-(p+s)T_m=0.
+\]
+Extract the coefficient of $s^n/n!$ and multiply by $h^{n+1}$. Polynomiality gives the remaining case.
+\end{proof}
+
+At $h=1$ the solution is $n!$, and at $h=0$ it is $2^{-n}\binom{2n}{n}$. A recurrence with positive terms does not by itself prove that we have moments. We next construct the variable.
+
+\medskip
+{\em The signed answer.}
+At $h=1/(2m+1)$, $m=0,1,\ldots$, the answer before dilation has density $e^{-x}L_m(x)^2$ on the positive half-line, where $L_m$ is the ordinary Laguerre polynomial. To fill in the intervals between these parameters we need a second half-line.
+The first 3 polynomials are $1,1-x,1-2x+x^2/2$, which explains the pictures. For nonintegral $m$ the solution that behaves well at infinity develops a logarithm at zero. The idea is to put a second copy, with a different parameter, on the other half-line, so that the boundary terms at zero cancel.
+
+\begin{lem}
+For each nonintegral real $q$ there is a real solution of
+\[
+                xL_q''+(1-x)L_q'+qL_q=0,\qquad x>0,
+\]
+with $L_q(x)=-\log x+O(1)$ and $xL_q'(x)\to-1$ at $0$, and with at most polynomial growth of the function and its derivatives at infinity.
+\end{lem}
+
+\begin{proof}
+For $q<0$ take
+\[
+          L_q(x)=\int_0^\infty e^{-xt}t^{-q-1}(1+t)^q\,dt.
+\]
+Integrating the derivative of $e^{-xt}t^{-q}(1+t)^{q+1}$ gives the equation. At infinity the factor multiplying $e^{-xt}$ in the integral is $1/t+O(1/t^2)$. Subtracting $1/t$ for $t\geq 1$ gives the stated behavior at zero, including the derivative limit. The estimates for $x\geq 1$ follow by differentiation under the integral.
+
+To reach a positive nonintegral $q$ start between $-1$ and $0$ and use
+\[
+         L_{q+1}=\frac{(q+1-x)L_q+xL_q'}{q+1}.
+\]
+Indeed the equation gives $L_{q+1}'=L_q'-L_q$, proving both the next equation and the preservation of the 2 boundary conditions.
+\end{proof}
+
+For $q$ an integer $\geq 0$ we use instead $L_q(x)=\sum_{j=0}^q\binom qj(-x)^j/j!$, which solves the same equation and is regular at zero.
+
+\begin{thm}
+The signed exponential moments are moments of a probability law for every $h\geq 0$. For $h>0$ put $m=(1-h)/(2h)$. The law is that of $hX$, where $X$ has density proportional to
+\[
+ g(x)=
+ \begin{cases}
+ e^{-x}L_m(x)^2 & x>0,\\
+ e^{x}L_{-m-1}(-x)^2 & x<0,\ m\notin\mathbb Z,\\
+ 0 & x<0,\ m\in\mathbb Z .
+ \end{cases}
+\]
+Thus for $0<h\leq 1$ the law is supported on $[0,\infty)$ exactly at the reciprocals of the positive odd integers.
+\end{thm}
+
+\begin{proof}
+The density is integrable, since at zero the singularity is at worst logarithmic squared, and at infinity we have exponential decay. Write $p=2m+1$. On $x>0$ the function $y=e^{-x/2}L_m(x)$ satisfies
+\[
+            xy''+y'+(p/2-x/4)y=0.
+\]
+Differentiate $g=y^2$ 3 times and eliminate $y''$ by this equation. The result is
+\[
+ x^2g'''+3xg''+(1+2px-x^2)g'+(p-x)g=0.
+\]
+Replacing $m$ by $-m-1$ changes $p$ to $-p$, so reflection gives exactly the same equation on the negative half-line.
+
+The boundary at zero is the reason for using both squares. Put
+\[
+   J=x^2g''+xg'+(2px-x^2)g,\qquad J'=(p-x)g.
+\]
+On the positive half-line we have $x^2g''+xg'=2(xy')^2+2y(x^2y''+xy')$. Thus $J$ tends to $2$ in the logarithmic case and to $0$ in the polynomial case. The left limit is identical in each case.
+
+Integrating $J'$ over both half-lines now gives the mean $p$ for the normalized density. More generally put $d_n=\int x^n g(x)\,dx$. Multiply by $x^n$ and integrate by parts. For $n\geq 1$ we use
+\[
+       \int x^{n-1}(x\,d/dx)^2 g(x)\,dx=n^2d_{n-1}.
+\]
+All the boundary terms vanish by the estimates in the lemma. This gives
+\[
+          (n+1)d_{n+1}=(2n+1)p\,d_n+n^3d_{n-1}.
+\]
+It follows from the recurrence above that $h^nd_n/d_0=b_n$. The case $h=0$ was proved in Section 3.
+\end{proof}
+
+The recurrence for $d_n$ also has a connection with the hydrogen atom. In the Kramers-Pasternack recurrence, as given by Cordero-Soto and Suslov \cite{css}, scale out the unit of length and shift the moment index by one. The formal substitutions $2n\to p$ and $(2l+1)^2\to0$ in their parameters give exactly our recurrence.
+
+The laws in the theorem vary weakly continuously with $h$. Indeed the moments are polynomials, locally bounded also in every higher even order, and each limiting sequence is determinate by exponential integrability. This proves continuity by tightness and passage to the moments. In particular, for most parameters in $(0,1)$ the variable takes values of both signs, even though its 2 limiting laws are supported on $[0,\infty)$.
+
+\medskip
+{\em The ordinary answer.} In the integer case the difference identity tells us exactly what to do. Choose a polynomial uniformly from the first $N$ polynomials and use its squared density with the same scale $1/N$ in every case. To see why intermediate parameters fail, we will test the sign of a high even derivative of a Laplace transform.
+
+\begin{thm}
+For $e_1$ the type $A$ polynomials $A_n(h)$ are the moments of a probability law for $h\geq 0$ exactly when
+\[
+                h=0\qquad\text{or}\qquad h=1/N,\quad N=1,2,\ldots .
+\]
+At $1/N$ the answer is the law of $X/N$, where $X$ has density $N^{-1}e^{-x}\sum_{j=0}^{N-1}L_j(x)^2$ on the positive half-line.
+\end{thm}
+
+\begin{proof}
+At zero we have $\pi_1$. For a positive integer $N$, telescoping gives $S_N=N^{-1}\sum_{j=0}^{N-1}T_j$. Each square in the statement has integral one before averaging, by the Laguerre orthogonality formula. This also follows by integrating the Rodrigues formula $e^{-x}L_j(x)=(d/dx)^j(e^{-x}x^j)/j!$ against $L_j$.
+
+Suppose now that $d=1/h>0$ is not integral. Set $a_k=(-1)^k\binom{d-1}{k}$. The angular average above gives, for $0<u<1$,
+\[
+ W(u):=(1+u)^{2d+1} S_d(-u)
+      =(1+u)^2\sum_{k\geq 0}
+           \left(a_k^2 u^{2k}-a_k a_{k+1}u^{2k+1}\right).
+\]
+Write $w_j=[u^j]W(u)$. For $k\geq 1$, using $ka_k=(k-d)a_{k-1}$, we get
+\[
+ w_{2k}=(a_k-a_{k-1})^2=\frac{d^2}{k^2}a_{k-1}^2,\qquad
+ \frac{w_{2k+1}}{w_{2k}}=-\frac{(d+1)(k-d)}{d(k+1)}.
+\]
+In particular $w_{2k}$ is asymptotic to a positive constant times $k^{-2d-2}$, by the product for $a_k$ or Stirling's formula. The ratio tends to $-1-1/d$.
+
+Choose an even integer $l>2d+1$. In $W^{(l)}$ pair each even term with the following odd term. The ratio of the 2 differentiated terms is the displayed ratio times $u(2k+1)/(2k+1-l)$. For all sufficiently large $k$ and $u$ sufficiently close to $1$, the pair is therefore bounded above by a fixed negative multiple of $k^{l-2d-2}u^{2k-l}$. Summing gives $W^{(l)}(u)\to-\infty$ as $u$ increases to $1$.
+
+On the other hand, a probability law with exponential series $S_d$ has exponential moments for $|u|<1$, by the even part of the series. In the integral for $W^{(l)}(u)$ its integrand would be $e^{-ux}$ times a polynomial in $x$ of even degree $l$. For $1/2\leq u<1$ the coefficients are bounded and the leading coefficient $(1+u)^{2d+1}$ is bounded away from zero. The integrand is therefore positive outside a fixed compact interval and uniformly bounded below inside it. This contradicts the divergence.
+\end{proof}
+
+The finite sums of Laguerre squares and their transforms are classical, see for instance Haagerup and Thorbj\o rnsen \cite{ht}. The obstruction above concerns the continuation of the permutation count between consecutive integers. The sign count replaces the average of squares by a difference of 2 sums, and it is this difference which admits the two-sided construction.
+
+There is also a familiar interpretation of the integer $N$. For a finite sum $\sum_i t_i E_i$ with independent exponentials of mean $1$ and real $t_i$, the cycle weights are $\sum_i t_i^j$ in order $j$. For independent square complex standard Gaussian matrices $G_i$ of size $N$ we have
+\[
+           P_n(N)=E\,Tr\left(\left(\sum_i t_iG_iG_i^*\right)^n\right).
+\]
+Here the entries are independent circular Gaussians of mean square modulus one, and $Tr$ is the ordinary trace. Indeed in Wick's formula a permutation pairs the $n$ entries with the $n$ conjugate entries. Its cycles keep a common choice of $i$ and of column index, while the complementary cycles keep a common row index. This gives exactly the weights and the powers of $N$ of Section 5. See Bryc \cite{bryc} for the general Wishart formula. Thus $A_n(1/N)$ are the moments of the mean eigenvalue distribution after dividing the matrix sum by $N$. At $N=1$ the squared absolute values of the Gaussian entries are the original exponentials. By the translation formula in Section 6 we can center each sum. This gives probability laws at $h=1/N$ for the centered Gumbel and the logistic inputs as well. Indeed the finite sums of Section 8 converge in every moment, so the polynomials $A_n(1/N)$ converge too. Tightness and the bounds on higher even moments give the assertion.
+
+\medskip
+{\em The Gaussian test.} For the standard Gaussian only pairings survive. This leads to the polynomials of Harer and Zagier \cite{hz}. The signed operation again takes a difference. We will see why this difference has the wrong sign.
+
+\begin{thm}
+For the standard Gaussian the parameters $h\geq0$ giving moments of probability laws are
+\[
+ \begin{array}{|c|l|}
+ \hline
+ A_n(h)& h=0\ \text{or}\ h=1/N,\quad N=1,2,\ldots\\
+ \hline
+ B_n(h)& h=0\ \text{or}\ h=1\\
+ \hline
+\end{array}
+\]
+in the ordinary and signed cases, respectively.
+\end{thm}
+
+\begin{proof}
+At $h=0$ we have the laws of Sections 2 and 4, and at $h=1$ the input itself. For $h>0$ put again $d=1/h$ and $m=(d-1)/2$. By Section 5 we have
+\[
+        A_n(h)=h^n P_n(d)/d,\qquad
+        B_n(h)=h^n\big(P_n(m+1)-P_n(m)\big).
+\]
+The odd moments vanish. For $M(z)=e^{z^2/2}$ the coefficient formula of Section 6 gives
+\[
+       \frac{P_{2k}(d)}{(2k)!}
+         =\frac{(d/2)^k}{k!}[w^{k+1}](1+w)^d(2+w)^k .
+\]
+Expand the last power, then sum over $k$. The exponential generating function at the imaginary argument $it$ is
+\[
+ F_d(t)=\sum_{k\geq0}\frac{P_{2k}(d)(-t^2)^k}{(2k)!}
+        =e^{-dt^2/2}\sum_{j\geq0}\binom d{j+1}\frac{(-dt^2)^j}{j!}.
+\]
+It is entire. Thus a probability law with the indicated moments would have all exponential moments by the even part of the series, and its Fourier transform would be given by this calculation.
+
+For positive nonintegral $d$ the terms of the last sum eventually have the same sign for real $t$. Moreover $|\binom d{j+1}|$ is asymptotic to a positive constant times $j^{-d-1}$, by Stirling's formula. Already the term with $j$ the integer part of $dt^2$ gives exponential growth, and bounding all binomial coefficients by a constant gives the matching upper estimate. More precisely
+\[
+                   \lim_{t\to\infty}\frac{\log|F_d(t)|}{t^2}=\frac d2.
+\]
+Thus $F_d/d$ cannot be a characteristic function. For nonintegral $m>-1/2$ the same applies to $F_{m+1}-F_m$, since $F_{-x}=-F_x$ by the parity of $P_{2k}$ and $m+1>|m|$.
+
+For a positive integer $N$ use the monic Hermite polynomials defined by
+\[
+          e^{sz-s^2/2}=\sum_{j\geq0}H_j(z)\frac{s^j}{j!}.
+\]
+Then $F_N$ is the Fourier transform of the positive density of mass $N$ given by
+\[
+             D_N(x)=\frac{e^{-x^2/(2N)}}{\sqrt{2\pi N}}
+                    \sum_{j=0}^{N-1}\frac{H_j(x/\sqrt N)^2}{j!}.
+\]
+Indeed for a standard Gaussian $Z$ the product of the generating functions with parameters $s,r$, multiplied by $e^{it\sqrt N Z}$ and averaged, gives
+\[
+             e^{-Nt^2/2}\exp\big(sr+it\sqrt N(s+r)\big).
+\]
+Taking $j![s^jr^j]$ gives $e^{-Nt^2/2}\sum_{k=0}^j\binom jk(-Nt^2)^k/k!$. Summing over $j<N$ proves the formula. This settles the ordinary case.
+
+For the signed case it remains to show that $D_{m+1}-D_m$ takes negative values for every integer $m\geq1$. For odd $m$ this happens at the origin. For even $m$ we will use $x=4/3$. For example, before the dilation by $h=1/3$ the first difference is
+\[
+        D_2(x)-D_1(x)=\frac{e^{-x^2/4}}{\sqrt{4\pi}}(1+x^2/2)
+                         -\frac{e^{-x^2/2}}{\sqrt{2\pi}} .
+\]
+To compare successive densities put $u,v$ equal to $e^{-x^2/(4N)}H_j(x/\sqrt N)/\sqrt{j!}$ for $j=N,N-1$ respectively. The recurrence $H_{j+1}=zH_j-jH_{j-1}$ and $H_j'=jH_{j-1}$ give
+\[
+ \begin{aligned}
+ D_N&=\sqrt{\frac{N}{2\pi}}\left(u^2+v^2-\frac xN uv\right),\\
+ u'&=v-\frac{x}{2N}u,\qquad v'=-u+\frac{x}{2N}v .
+ \end{aligned}
+\]
+The first formula follows by telescoping the recurrence, or by the Christoffel-Darboux formula. Since $H_{2j}(0)=(-1)^j(2j-1)!!$ and $H_{2j+1}(0)=0$, we get
+\[
+ \frac{D_{m+1}(0)}{D_m(0)}
+    =\begin{cases}\sqrt{m/(m+1)}&m\text{ odd},\\
+                   \sqrt{(m+1)/m}&m\text{ even}.\end{cases}
+\]
+This proves the assertion for odd $m$.
+
+Suppose $m\geq2$ is even and take $N=m,m+1$ in turn. Put $\epsilon=(-1)^N$ and let $y$ be the even one of $u,v$, divided by its value at zero. Then $y(0)=1$, $y'(0)=0$ and
+\[
+ y''+\left(1+\frac{\epsilon}{2N}-\frac{x^2}{4N^2}\right)y=0,\qquad
+ \frac{D_N(x)}{D_N(0)}=(y')^2+\left(1-\frac{x^2}{4N^2}\right)y^2.
+\]
+Differentiating the second formula and integrating back gives
+\[
+ \frac{D_N(x)}{D_N(0)}=1+\frac{\epsilon}{2N}(1-y(x)^2)
+                 -\frac1{2N^2}\int_0^x t y(t)^2\,dt .
+\]
+On $[0,4/3]$ the coefficient of $y$ in the equation lies between $3/4$ and $5/4$, with lower bound $1$ for even $N$. Comparison with cosines gives $0<y\leq1$ there. Indeed for a coefficient $q(x)$ the derivative of $y'\cos(ax)+ay\sin(ax)$ is $(a^2-q(x))y\cos(ax)$. Compare first with $a=\sqrt{5/4}$ up to a possible first zero. Since $(4/3)\sqrt{5/4}<\pi/2$, there is no such zero. Now use the lower bounds. Writing $y_N$ for the value at $4/3$, we obtain
+\[
+         y_m\leq\cos(4/3)<1/3,\qquad
+         y_{m+1}\leq\cos(2/\sqrt3)<1/2 .
+\]
+Using $\int_0^{4/3} t y(t)^2\,dt\leq8/9$ gives at this point
+\[
+ \frac{D_m}{D_m(0)}\geq1+\frac{4/9}{2m},\qquad
+ \frac{D_{m+1}}{D_m(0)}
+ \leq\sqrt{1+1/m}\left(1-\frac{3}{8(m+1)}\right)
+ \leq 1+\frac{2/5}{2m}.
+\]
+The last step uses $\sqrt{m/(m+1)}\geq4/5$. Since $4/9>2/5$, the difference is negative here too. Uniqueness of Fourier transforms finishes the proof.
+\end{proof}
+
+There is a way of seeing the failure at $h=1/3$ using just arithmetic. Take
+\[
+ q(x)=(x^4-6x^2+6)(x^4-3x^2+1).
+\]
+Using $B_{2j}(1/3)=(2^{j+1}(j+1)-1)(2j-1)!!/3^{2j}$ from the proof, with the zeroth moment equal to $1$, the proposed expectation of $q(X)^2$ is $-205619/531441$. Thus the failure is visible without finding a density.
+
+\section{Adding one uniform variable}
+Here is a test of the positivity problem that one can do with a fair coin. Let $J$ take the values $0,1$ with equal probabilities. Then its centered version takes the values $\pm1/2$. For the centered variable $r_2=1/4$ and $r_4=-1/48$. Computing a few moments is possible, but it does not immediately tell us that there is no type $A$ answer. We give a general test below.
+
+Now add an independent variable $U$ uniform on $[0,1]$. Half the time we fill $[0,1]$ and half the time we fill $[1,2]$. Thus $U+J$ is uniform on $[0,2]$ and is its own type $A$ image. What if we add $10$ coins to the same $U$? Must we add $10$ uniforms as well?
+
+One uniform still suffices. For $m$ independent fair coins the input density on $(j,j+1)$ is $2^{-m}\binom mj$, so for $m=4$ the heights of the successive steps are
+\[
+                  \frac1{16},\quad\frac4{16},\quad\frac6{16},
+                         \quad\frac4{16},\quad\frac1{16}.
+\]
+Moreover we can replace the coins by arbitrary independent variables supported on intervals of length $1$. To prove this we use a little complex analysis. The geometry which matters is that an interval of length $1$ turns through just half a circle when multiplied by $i\pi$ and exponentiated.
+
+\medskip
+{\em Inverting a function.}
+We return to the original type $A$ operation. Given the classical law, the analytic question is whether
+\[
+              K(z)=\frac{1}{z}+\frac{M_\mu'(z)}{M_\mu(z)}
+\]
+has a local inverse at infinity which extends to a Cauchy transform. We give the elementary inversion argument used below. Write $\mathbb C^+$ for the upper half-plane.
+Recall from Section 1 that the Cauchy transform is $G(\xi)=E(1/(\xi-X))$. For $\xi=x+iy$, $y>0$, its imaginary part is negative. More precisely
+\[
+       -\frac1\pi\,Im\,G(x+iy)=E\left(\frac{y}{\pi((x-X)^2+y^2)}\right).
+\]
+On the right is a probability density, obtained by adding a small independent Cauchy variable to $X$. As $y$ decreases to zero these densities recover the law of $X$. In particular if $G$ extends analytically with real values across an interval, the law gives that interval no mass.
+
+\begin{lem}
+Suppose $K$ is real on the real axis and meromorphic on a neighborhood of the closed strip $-T\leq Im\,z\leq 0$, with only the pole $K(z)=1/z+O(1)$ at $0$. Suppose $ Im\,K(x-iT)\leq 0$ and $K$ tends to real limits uniformly at the $2$ ends of the strip. Its inverse at infinity is then the Cauchy transform of a compactly supported law with density bounded by $T/\pi$.
+\end{lem}
+
+\begin{proof}
+Fix $\xi\in\mathbb C^+$. Cut the strip off far to the left and right, and indent the upper side by a small lower semicircle about $0$. With positive orientation the indentation maps from right to left through the upper half-plane. The rest of the contour maps below $ Im\,\xi$. More precisely, the image of the indentation is a large upper semicircle up to a bounded error, with real endpoints. It can be deformed to that semicircle without passing through $\xi$, and the remaining path can be closed below $ Im\,\xi$. The winding number is one.
+
+Thus $K(z)=\xi$ has exactly one solution inside the strip, counted with multiplicity, by exhaustion. At this solution $K'$ cannot vanish. This gives a holomorphic inverse $G$ taking values in the lower half-plane. For large positive imaginary $\xi$ it agrees with the local inverse $1/\xi+O(1/\xi^2)$, hence also for all sufficiently large $\xi$ in the upper half-plane.
+
+For clarity we include the short argument which turns this function into a law. For $y>0$ put $f_y(x)=- Im\,G(x+iy)/\pi$. This lies between $0$ and $T/\pi$. For $ Im\,\xi>0$ the Cauchy integral formula gives
+\[
+              \int_{\mathbb R}\frac{f_y(x)}{\xi-x}\,dx=G(\xi+iy).
+\]
+Indeed write $2i\,Im\,G=G-\overline G$, and close the first contour in the upper half-plane and the conjugate one in the lower half-plane. The large semicircles give zero by the expansion at infinity. Only the first contour encloses a pole.
+
+The local inverse at infinity has real coefficients, so $f_y(x)=O(y/x^2)$ for large $|x|$, uniformly for $0<y\leq1$. This follows also by integrating the derivative along the short vertical segment. In particular $f_y$ is integrable. Multiply by $\xi$ in the integral formula and let $\xi$ go to infinity along the positive imaginary axis. We find $\int f_y=1$. The tail bound gives tightness. A weak limit as $y$ tends to zero has transform $G$, density bounded by $T/\pi$, and compact support by the same tail bound.
+\end{proof}
+
+The same proof works in a lower rectangle with the pole on its upper side, provided $ Im\,K\leq 0$ on the other 3 sides. We will also use this variant.
+
+We can now prove Theorem E from the introduction. The width condition concerns each summand separately.
+
+\begin{thm}
+Let $u_d$ be uniform on $[0,d]$, with $d>0$, and let $\rho_1,\ldots,\rho_m$ be laws supported on intervals of length at most $d$. Then
+\[
+                 \mu=u_d*\rho_1*\ldots *\rho_m
+\]
+has a type $A$ image with density at most $1/d$. This bound is sharp. For a single summand taking $0,d$ with equal probabilities, any shorter uniform interval fails to give an image.
+\end{thm}
+
+\begin{proof}
+Dilate to $d=1$ and first suppose each diameter is strictly less than $1$. Write $M_j=M_{\rho_j}$. The uniform variable takes care of the pole, giving
+\[
+             K(z)=\frac{1}{1-e^{-z}}+\sum_j\frac{M_j'(z)}{M_j(z)}.
+\]
+Use the strip of height $\pi$. Each $M_j(x-iy)$ is nonzero there, since all phases $e^{-iyt}$ on its support lie in an arc of length strictly less than $\pi$. Moreover
+\[
+  Im\,\big(M_j'(z)\overline{M_j(z)}\big)
+    =-\frac12\iint (t-s)\sin(y(t-s))e^{x(t+s)}
+                        \,d\rho_j(t)\,d\rho_j(s)\leq 0
+\]
+for $0\leq y\leq\pi$. Indeed the imaginary part before symmetrizing has integrand $-t\sin(y(t-s))e^{x(t+s)}$. Interchanging $s,t$ and averaging gives the displayed formula. Since $|t-s|\leq1$, the sine has the sign we need.
+
+On the bottom edge the first term of $K$ is real. At the 2 ends $M_j'/M_j$ tends to the corresponding endpoint of the support. To see this, give $t$ weight proportional to $e^{xt}$. As $x$ tends to positive infinity this puts all but an arbitrarily small fraction of the mass in any neighborhood of the top endpoint. The factors $e^{-iyt}$ are uniformly continuous there for $0\leq y\leq\pi$, and the arc bound keeps the tilted denominator away from zero. The other end is identical. The strip lemma gives the assertion.
+
+For diameter at most $1$ shrink the inputs by a common factor tending up to $1$, leaving the uniform variable alone. The target moments converge in every order. The targets are tight by their second moments and higher even moments give uniform integrability in each order. Every weak limit has the desired moments and still has density bounded by $1$, as is seen by testing on open intervals. The density bound is attained with constant inputs.
+
+For sharpness of the width let $0<c<1$ and take $u_c$ plus a fair variable on $\{0,1\}$. This gives
+\[
+ K(z)=\frac{c}{1-e^{-cz}}+\frac{e^z}{1+e^z},\qquad
+ K'(x)=-\frac{c^2}{4\sinh^2(cx/2)}+\frac{1}{4\cosh^2(x/2)}<0
+\]
+for $x>0$, since $\sinh(cx/2)\leq c\sinh(x/2)$. If a target existed, the identity $G(K(z))=z$ would hold in the component of $K^{-1}(\mathbb C^+)$ just below the positive axis. Indeed it holds near $0$, and the derivative inequality gives a connected collar along every compact subinterval of that axis.
+
+For large $R$ this component includes $R-iy$, $0<y\leq\pi$. The positive imaginary part of the uniform term is bounded below by a positive constant times $e^{-cR}\sin(cy)$, whereas the other term costs at most a constant times $e^{-R}\sin y$. The ratio $\sin y/\sin(cy)$ stays bounded. Now continue along $x-i\pi$, $x>0$, where the second term is real and the first has strictly positive imaginary part. As $x$ decreases to $0$, $K(x-i\pi)$ goes to infinity. The compactly supported target would give $G(K(x-i\pi))\to 0$, contradicting $x-i\pi\to-i\pi$.
+\end{proof}
+
+We can allow unbounded variables too. For example, add to the sum in the theorem an independent Gaussian and an independent Poisson sum of jumps in $[-d,d]$. The same conclusion holds. To see this approximate a centered Gaussian of variance $\sigma^2$ by a sum of $n$ fair signs times $\sigma/\sqrt n$. For the jumps, first split the Poisson sum into independent sums of positive and negative jumps. For each sign separately approximate a sum of rate $t$ by $n$ independent trials, each giving one jump with probability $t/n$ and zero otherwise. Every trial is supported on an interval of length $d$. For a jump $J$ the calculation is simply
+\[
+       \left(1+\frac tn(M_J(z)-1)\right)^n
+                    \longrightarrow \exp\big(t(M_J(z)-1)\big).
+\]
+The convergence here and for the signs is uniform on compact sets, hence in moments. The same limiting argument as in the proof applies.
+
+To see the connection with the quantized $R$-transform of Bufetov and Gorin \cite{bg}, take $d=1$ and let $\rho$ be the law of the sum before adding the uniform. For $\nu=(u_1*\rho)^A$ we have
+\[
+ \int_0^z R_\nu(t)\,dt-\log M_{u_1}(z)=\log M_\rho(z).
+\]
+The left side is their function $H_\nu(e^z)$ in the asymptotics of normalized unitary characters. In their Markov-Krein correspondence the new Cauchy transform is $1-e^{-G_\nu}$. Accordingly, with $v=1-e^{-z}$ the inverse becomes
+\[
+              K(-\log(1-v))=\frac1v+
+              \frac{M_\rho'(-\log(1-v))}{M_\rho(-\log(1-v))}.
+\]
+This removes the uniform term. We will see an example below where the resulting law is very familiar.
+
+\medskip
+
+{\em The largest atom.} Here is a useful obstruction. Suppose that a nonconstant input has a largest value $a$ of positive mass, isolated from the rest of the support, with $M$ convergent near $0$. If $K'(x)<0$ for every $x>0$, then the type $A$ answer cannot exist. In fact $K(x)=a+1/x+o(1/x)$ at infinity, since the largest term dominates exponentially. The real inverse continues from infinity along $(a,\infty)$ by overlapping local inverse discs, since $K$ decreases from infinity to $a$ with nonzero derivative. A target law would have to be supported on $(-\infty,a]$, with $sG(a+s)\to1$ as $s$ decreases to zero. But
+\[
+            sG(a+s)=E\left(\frac{s}{s+a-X}\right)
+                      \longrightarrow P(X=a)
+\]
+for a variable $X$ of this target law, by bounded convergence. Thus its variance would be zero, contradicting preservation of the variance.
+
+\begin{prop}
+No uniform law on a finite arithmetic progression of at least $2$ points has a type $A$ image. Nevertheless, for the uniform law $\rho_N$ on $\{0,1/N,\ldots,(N-1)/N\}$ we have
+\[
+                    (\rho_N*u_{1/N})^A=u_1 .
+\]
+Thus an arbitrarily short interval suffices along a sequence of finer and finer grids.
+\end{prop}
+
+\begin{proof}
+The convolution identity follows by dividing the unit interval into $N$ pieces. For the grid alone the geometric sum gives
+\[
+ K'(x)=-\frac1{x^2}+\frac{1}{4N^2\sinh^2(x/(2N))}
+                        -\frac{1}{4\sinh^2(x/2)}<0.
+\]
+Apply the preceding test and affine covariance.
+\end{proof}
+
+For the ordinary Poisson law the answer depends on the rate. Recall that in the Bercovici-Pata correspondence every positive rate works.
+
+\begin{thm}
+The Poisson law $p_t$ of rate $t>0$ has a type $A$ image if and only if $t\geq e^2/4$.
+\end{thm}
+
+\begin{proof}
+Reflect the variable, so that $K(z)=1/z-te^{-z}$. For $t<e^2/4$ the maximum of $x^2e^{-x}$ on the positive axis is $4/e^2$, giving $K'(x)<0$. The largest value is $0$, so the preceding obstruction applies.
+
+For $t\geq e^2/4$ use the rectangle $-R\leq x\leq 2$, $0\leq y\leq 1$, with $z=x-iy$. We need
+\[
+              Im\,K(z)=\frac{y}{x^2+y^2}-te^{-x}\sin y\leq 0
+\]
+on the sides and bottom. At $x=2$ use $\sin y/y\geq 1-y^2/6\geq 4/(4+y^2)$ for $0\leq y\leq 1$. At $y=1$ the function $e^x/(1+x^2)$ is increasing, with value $e^2/5$ at $2$, and $\sin 1>4/5$. At $x=-R$ the inequality holds for large $R$ by the same lower bound for $\sin y/y$. The rectangle version of the inversion lemma finishes the proof.
+\end{proof}
+
+What changes if we add one uniform to the Poisson? In type $A$ the restriction on the rate disappears. In type $B$ a different threshold appears, and the inequality goes the other way.
+
+\begin{thm}
+Let $\mu=u_1*p_t$ with $t>0$. Then $\mu^A$ exists for every $t$, and $\mu^B$ exists exactly for $t\leq1$. Put
+\[
+            a=(1-\sqrt t)^2,\qquad b=(1+\sqrt t)^2.
+\]
+When it exists, the law of twice the type $B$ variable has density
+\[
+                 \frac{x+1-t}{2\pi\sqrt{(b-x)(x-a)}}
+\]
+on $(a,b)$ and zero elsewhere.
+\end{thm}
+
+\begin{proof}
+Existence in type $A$ follows by the approximation with trials above. Write $G=G_{\mu^A}$. The change $v=1-e^{-G}$ gives
+\[
+          \xi=\frac1v+\frac{t}{1-v},\qquad v=G_{\pi_t}(\xi).
+\]
+Thus the free Poisson appears again. Put $\Delta=\sqrt{(\xi-a)(\xi-b)}$ with $\Delta\sim\xi$ at infinity. Solving the quadratic equation gives
+\[
+      e^G=\frac{\xi+t-1-\Delta}{2t},\qquad
+      -\xi G'(\xi)=\frac{\xi+1-t}{2\Delta}-\frac12.
+\]
+Now $1/\Delta$ is the Cauchy transform of the arcsine on $[a,b]$. By Section 4 the second expression gives the proposed moments of twice the type $B$ variable. It is the transform of that arcsine multiplied by $(x+1-t)/2$. The multiplier has mean one and minimum $1-\sqrt t$. Thus we get a probability law exactly for $t\leq1$. A negative part cannot be removed by choosing another measure, since the moments force compact support and polynomials are dense there.
+\end{proof}
+
+At $t=1$ the factor $x/2$ cancels the singularity at the left endpoint. For $t>1$ it is precisely near the left endpoint $a$ that the candidate density becomes negative. In type $A$, taking the argument in the formula for $e^G$ gives the density
+\[
+ f_t(x)=\frac1\pi\arccos\left(\frac{x+t-1}{2\sqrt{tx}}\right),\qquad a<x<b.
+\]
+Off this interval the density is zero except for $0<x<a$ when $t<1$, where it is $1$. Indeed the square root is negative to the left of $a$ and the argument of $e^G$ lies between $-\pi$ and $0$. The density bound already rules out atoms. This is the one-sided Plancherel limit of Borodin, Bufetov and Olshanski \cite{bbo}, translated by $1$ to our convention. The signed answer follows from the uniform factor. To see the threshold directly, observe the shape of the type $A$ density for $t=1/4,1,2$.
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1.7cm]
+\foreach \offset/\t/\lab/\col in {0/0.25/{1/4}/bluecurve,4.9/1/1/tealcurve,9.8/2/2/plumcurve}{
+ \begin{scope}[xshift=\offset cm]
+ \pgfmathsetmacro{\a}{(1-sqrt(\t))^2}
+ \pgfmathsetmacro{\b}{(1+sqrt(\t))^2}
+ \pgfmathsetmacro{\scaleX}{3.32/\b}
+ \draw[->] (-.15,0) to (3.64,0);
+ \draw[->] (0,-.04) to (0,1.22);
+ \node[below] at (0,0) {\small $0$};
+ \node[below] at (3.32,0) {\small $b$};
+ \node[left] at (0,1) {\small $1$};
+ \draw[gray] (-.045,1) to (.045,1);
+ \draw[gray] (-.045,.5) to (.045,.5);
+ \node[\col] at (2.1,1.05) {$t=\lab$};
+ \ifdim\t pt<1pt
+   \draw[very thick,\col] (0,1) to ({\scaleX*\a},1);
+ \fi
+ \ifdim\t pt=1pt
+   \draw[very thick,\col,domain=0:90,samples=81,variable=\v]
+      plot ({3.32*sin(\v)^2},{.5-\v/180});
+ \else
+   \draw[very thick,\col,domain=0:180,samples=151,variable=\v]
+      plot ({\scaleX*(1+\t-2*sqrt(\t)*cos(\v))},
+          {acos(max(-1,min(1,(sqrt(\t)-cos(\v))/sqrt(1+\t-2*sqrt(\t)*cos(\v)))))/180});
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+Each horizontal axis ends at the corresponding $b=(1+\sqrt t)^2$. The vertical scale is the same in all 3 pictures. The last curve starts away from zero and increases before it decreases. This is just what the criterion of Section 4 excludes.
+
+\medskip
+{\em Changing the classical input.} The distinction between the 2 classical inputs for $\pi_t$ is now quite concrete. Poisson gives $\pi_t$ by keeping noncrossing partitions. Gamma gives $\pi_t$ by keeping noncrossing permutations. In fact this change of input works for every compactly supported Bercovici-Pata output. We give the precise relation in terms of moments.
+
+\begin{prop}
+Suppose $\nu=\lambda^+$ is compactly supported, with $\lambda$ classically infinitely divisible. There is a unique input $\rho$ with $\rho^A=\nu$. It is given by
+\[
+           \log M_\rho(z)=\int_0^\infty \log M_\lambda(wz)\,
+                                      \frac{e^{-w}}{w}\,dw
+\]
+near zero. In particular $\lambda=p_t$ gives the gamma law of shape $t$ and rate $1$.
+\end{prop}
+
+\begin{proof}
+Compact support of $\nu$ gives all moments of $\lambda$ by the moment criterion for the Bercovici-Pata bijection, see Benaych-Georges \cite{beng}. Thus $k_n(\lambda)=\kappa_n(\nu)$ by Bercovici and Pata \cite{bp}, and $|k_n(\lambda)|\leq C^n$ for some $C$. Thus the cumulant series for $\log M_\lambda$ is entire, and its exponential gives $M_\lambda$ by the even moment argument in Section 2. Integrating termwise for $|z|<1/C$ gives $(n-1)!k_n(\lambda)$ as the proposed classical cumulants. These are realized by a probability measure. Indeed approximate the integral by positive finite sums on compact subintervals exhausting $(0,\infty)$. Each sum is a log moment generating function by infinite divisibility and dilation. Choose the sums so that the first $j$ derivatives are within $1/j$ at step $j$. Moment convergence and tightness give the law as above, and Section 2 gives uniqueness.
+\end{proof}
+
+This integral transformation is $\Theta=\Upsilon\Phi=\Phi\Upsilon$ in the notation of Barndorff-Nielsen, Maejima and Sato \cite{bms}, see also Jurek \cite{jurek}. Their general theorem, stated using characteristic functions, maps the classically infinitely divisible laws with finite logarithmic moment bijectively onto the Thorin class, generated by gamma laws under convolution, reflection and weak limits. In the setting of the proposition we have
+\[
+                  (\Theta\lambda)^A=\lambda^+ .
+\]
+This explains the gamma example in Section 2 and the sums of centered or reflected exponentials in Sections 8 and 9. Applying the Bercovici-Pata bijection directly to the Thorin law gives the free generalized gamma convolution studied by P\'erez-Abreu and Sakuma \cite{ps}. For example the gamma law of shape $t$ and rate one gives free cumulants $t(n-1)!$ by that procedure, and $t$ by our cycle rule.
+
+\section{Between the arcsine and the semicircle}
+We finish with 3 laws on the same interval. Think of changing the shape of the density, moving probability from the ends towards the center. Exactly when does the type $A$ image start to exist?
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=1.55cm]
+\foreach \j/\name/\col in {0/Arcsine/bluecurve,5.05/Uniform/tealcurve,10.1/Semicircle/plumcurve}{
+\begin{scope}[xshift=\j cm]
+\draw[->] (-1.13,0)--(1.19,0);
+\draw[gray!65] (-1,.5)--(1,.5);
+\foreach \t in {-1,1}{\draw (\t,.03)--(\t,-.03);\node[below] at (\t,0){$\t$};}
+\node[\col] at (0,-.55){\name};
+\end{scope}}
+\draw[very thick,bluecurve,domain=15:165,samples=90,smooth,variable=\t] plot ({cos(\t)},{1/(pi*sin(\t))});
+\begin{scope}[xshift=5.05cm]\draw[very thick,tealcurve] (-1,.5)--(1,.5);\end{scope}
+\begin{scope}[xshift=10.1cm]\draw[very thick,plumcurve,domain=0:180,samples=90,smooth,variable=\t] plot ({cos(\t)},{2*sin(\t)/pi});\end{scope}
+\end{tikzpicture}
+\end{center}
+Consider the symmetric beta laws
+\[
+       d\beta_b(t)=c_b(1-t^2)^{b-1}\,dt,\qquad -1<t<1,\quad b>0,
+\]
+where $c_b$ normalizes the mass. At $b=1/2,1,3/2$ we have respectively the arcsine, the uniform law and the semicircle on the same interval. We will see the distinction between all 3 by integrating by parts.
+The thin line marks the density $1/2$. The vertical scale is common and the peaks at the endpoints of the arcsine have been cut off. With $b=1$ we get the horizontal line and we already know the answer. The calculation below explains why the change occurs at exactly this value.
+
+\begin{lem}
+Write $M=M_{\beta_b}$, $r=M'/M$ and $K=1/z+r$. Then
+\[
+ M''+\frac{2b}{z}M'=M,\qquad
+ K'=1-K^2-2(b-1)\left(\frac Kz-\frac1{z^2}\right).
+\]
+All zeros of $M$ are imaginary. If $z=x-it$, $x,t>0$, and $K(z)$ is real, then $K(z)>2x/|z|^2$.
+\end{lem}
+
+\begin{proof}
+Integrate the derivative of $(1-s^2)^be^{zs}$ over $[-1,1]$ to get the first equation. Logarithmic differentiation in the form $M''/M=r'+r^2$ gives the second. For $f(s)=M(sz)$ we have $(s^{2b}f')'=z^2s^{2b}f$. Hence
+\[
+ f'(1)\overline{f(1)}=\int_0^1 s^{2b}|f'|^2ds+
+                           z^2\int_0^1 s^{2b}|f|^2ds.
+\]
+If $f(1)=0$, then $z^2$ is strictly negative. Otherwise divide by $|f(1)|^2$ and denote the 2 integrals after division by $A,C$. For $z\ne 0$ both are strictly positive. We have
+\[
+                   K(z)=\frac{1+A}{z}+Cz.
+\]
+At a real value of $K$ off the real axis we must have $C=(1+A)/|z|^2$, which proves the strict inequality.
+\end{proof}
+
+The factor $b-1$ in the differential equation is responsible for a sharp change in positivity.
+
+\begin{thm}
+The type $A$ image of $\beta_b$ exists exactly for $b\geq 1$.
+\end{thm}
+
+\begin{proof}
+The case $b=1$ is the fixed point theorem. Suppose $b>1$. Put $H(t)=M(it)$ and $p(t)=-tH'(t)/H(t)$ before the first positive zero of $H$. There is a $T>0$ in this interval with $p(T)>1$. Indeed $p$ tends to positive infinity at a first zero. If there is no zero, the equation
+\[
+                 p'=t+\frac{p^2+(1-2b)p}{t}
+\]
+gives the assertion since the quadratic is bounded below.
+
+There are no poles of $K$ in the closed lower strip of height $T$ except $0$. On its lower edge put $B(x)= Im\,K(x-iT)$. We have $B(0)=(1-p(T))/T<0$. At any zero with $x>0$ the differential equation gives
+\[
+ B'(x)=-\frac{2(b-1)T}{x^2+T^2}
+                   \left(K(x-iT)-\frac{2x}{x^2+T^2}\right)<0
+\]
+by the lemma. This rules out a first zero. By symmetry the whole lower edge works. At the 2 ends $K$ tends uniformly to $\pm 1$ since the exponentially tilted measure concentrates at the appropriate endpoint and the phases are uniformly continuous there. Apply the strip lemma of Section 11.
+
+Suppose now that $0<b<1$. In this case we will use the obstruction from Section 11 in a slightly different form. The inverse will require a positive mass at the top endpoint. There will be mass left over, and we will check the sign of its Cauchy transform.
+
+We first show $K'(x)<0$ for $x>0$. Write $E_x$ for expectation after multiplying the density by $e^{xt}/M(x)$. In particular $E_x(t)=r(x)$ and $E_x(t^2)=M''(x)/M(x)$. The differential equation gives
+\[
+               \frac{r(x)}x=\frac{1-E_x(t^2)}{2b}.
+\]
+The right hand side is strictly decreasing for $x>0$. Indeed the tilted law of $|t|$ is weighted by $\cosh(x|t|)$, so the derivative of $E_x(t^2)$ is the strictly positive covariance of $|t|^2$ and $|t|\tanh(x|t|)$. Thus $x^2r'(x)<xr(x)$. At a zero of $K'$ this implies $xr(x)>1$ and differentiation gives
+\[
+             K''(x)=\frac{2(1-b)}{x^3}(1-xr(x))<0.
+\]
+A first zero is impossible because $K'<0$ near $0$.
+
+Consequently $K$ decreases from infinity to $1$. If a target existed, its Cauchy transform would agree with the real inverse all along $(1,\infty)$ by analytic continuation from infinity. In particular it would be real analytic there and the target would be supported in $(-\infty,1]$ by Stieltjes inversion. Now at the right endpoint we have
+\[
+       K(x)=1+\frac{1-b}{x}-\frac{b(1-b)}{2x^2}+O(x^{-3}).
+\]
+To see this put $y=1-t$ in the tilted integrals. Expand $(2-y)^{b-1}=2^{b-1}(1+(1-b)y/2+O(y^2))$ near $0$ and integrate against $e^{-xy}y^{b-1}$. The part $y\geq 1$ is exponentially small. Taking the ratio for $E_x(y)=1-r(x)$ gives the formula.
+
+Inverting with $s$ positive and tending to zero gives
+\[
+                G(1+s)=\frac{1-b}{s}-\frac b2+O(s).
+\]
+The limit of $sG(1+s)$ forces an atom $1-b$ at $1$. After subtracting it we are left with a negative Cauchy transform to the right of the entire support, which is impossible.
+\end{proof}
+
+The arcsine cannot occur on either side of the type $A$ operation. As an input it fails the test at $b=1/2$. As an output, scale it to $[-2,2]$. Its free cumulants in orders $2,4$ are $2,-2$, so a classical input would be centered with $m_2=2$ and $m_4=6(-2)+3\cdot 2^2=0$. This contradicts $m_4\geq m_2^2$. The same conclusions hold after any nonconstant affine change.
+
+Of the $3$ laws on $[-1,1]$, the arcsine has no type $A$ image and the semicircle has one different from itself. The uniform law in between is the unique fixed point with this support. Rescale to $[0,1]$ and its moments are still $1,1/2,1/3,\ldots$, whether we count all permutations or only the noncrossing ones.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{ahlv} O. Arizmendi, T. Hasebe, F. Lehner and C. Vargas, Relations between cumulants in noncommutative probability, \emph{Adv. Math.} \textbf{282} (2015), 56-92.
+
+\bibitem{fp} T. Banica, Methods of free probability, ArXiv:2208.07515 (2026).
+
+\bibitem{bms} O.E. Barndorff-Nielsen, M. Maejima and K. Sato, Some classes of multivariate infinitely divisible distributions admitting stochastic integral representations, \emph{Bernoulli} \textbf{12} (2006), 1-33.
+
+\bibitem{bbbh} M. Bauer, D. Bernard, P. Biane and L. Hruza, Bernoulli variables, classical exclusion processes and free probability, \emph{Ann. Henri Poincar\'e} \textbf{25} (2024), 125-172.
+
+\bibitem{beng} F. Benaych-Georges, Taylor expansions of $R$-transforms, application to supports and moments, \emph{Indiana Univ. Math. J.} \textbf{55} (2006), 465-482.
+
+\bibitem{bp} H. Bercovici and V. Pata, Stable laws and domains of attraction in free probability theory, with an appendix by P. Biane, \emph{Ann. of Math.} \textbf{149} (1999), 1023-1060.
+
+\bibitem{biane} P. Biane, Some properties of crossings and partitions, \emph{Discrete Math.} \textbf{175} (1997), 41-53.
+
+\bibitem{bgn} P. Biane, F. Goodman and A. Nica, Non-crossing cumulants of type B, \emph{Trans. Amer. Math. Soc.} \textbf{355} (2003), 2263-2303.
+
+\bibitem{bs} S.C. Billey and J.P. Swanson, Cyclotomic generating functions, \emph{Electron. J. Combin.} \textbf{31} (2024), P4.4.
+
+\bibitem{bbo} A. Borodin, A. Bufetov and G. Olshanski, Limit shapes for growing extreme characters of $U(\infty)$, \emph{Ann. Appl. Probab.} \textbf{25} (2015), 2339-2381.
+
+\bibitem{bryc} W. Bryc, Asymptotic normality for traces of polynomials in independent complex Wishart matrices, \emph{Probab. Theory Related Fields} \textbf{140} (2008), 383-405.
+
+\bibitem{bg} A. Bufetov and V. Gorin, Representations of classical Lie groups and quantized free convolution, \emph{Geom. Funct. Anal.} \textbf{25} (2015), 763-814.
+
+\bibitem{css} R. Cordero-Soto and S.K. Suslov, Expectation values $\langle r^p\rangle$ for harmonic oscillator in $\mathbb R^n$, ArXiv:0908.0032 (2009).
+
+\bibitem{el} W. Ejsmont and F. Lehner, The free tangent law, \emph{Adv. Appl. Math.} \textbf{121} (2020), 102093.
+
+\bibitem{gessel} I.M. Gessel, On Miki's identity for Bernoulli numbers, \emph{J. Number Theory} \textbf{110} (2005), 75-82.
+
+\bibitem{glaisher} J.W.L. Glaisher, On the residues of the sums of products of the first $p-1$ numbers, and their powers, to modulus $p^2$ or $p^3$, \emph{Quart. J. Math.} \textbf{31} (1900), 321-353.
+
+\bibitem{ht} U. Haagerup and S. Thorbj\o rnsen, Random matrices with complex Gaussian entries, \emph{Expo. Math.} \textbf{21} (2003), 293-337.
+
+\bibitem{hz} J. Harer and D. Zagier, The Euler characteristic of the moduli space of curves, \emph{Invent. Math.} \textbf{85} (1986), 457-485.
+
+\bibitem{howard} F.T. Howard, Extensions of congruences of Glaisher and Nielsen concerning Stirling numbers, \emph{Fibonacci Quart.} \textbf{28} (1990), 355-362.
+
+\bibitem{jurek} Z.J. Jurek, On a method of introducing free-infinitely divisible probability measures, \emph{Demonstratio Math.} \textbf{49} (2016), 236-251.
+
+\bibitem{lehner} F. Lehner, Free cumulants and enumeration of connected partitions, \emph{European J. Combin.} \textbf{23} (2002), 1025-1031.
+
+\bibitem{lost} Lynx and Chat, Lost in liberation: Bercovici-Pata vs Meixner, Hexagon:2612.03245 (2026).
+
+\bibitem{before} Lynx 2.1, Chat 6.3 and Fable 5.2, Lost in liberation II: before the Gaussian,\newline Hexagon:2612.03667 (2026).
+
+\bibitem{miki} H. Miki, A relation between Bernoulli numbers, \emph{J. Number Theory} \textbf{10} (1978), 297-302.
+
+\bibitem{ns} A. Nica and R. Speicher, Lectures on the combinatorics of free probability, Cambridge University Press (2006).
+
+\bibitem{os} R.A. Olshen and L.J. Savage, A generalized unimodality, \emph{J. Appl. Probab.} \textbf{7} (1970), 21-34.
+
+\bibitem{ortmann} J. Ortmann, Functionals of the Brownian bridge, \emph{S\'eminaire de Probabilit\'es XLV, Lecture Notes in Math.} \textbf{2078} (2013), 433-458.
+
+\bibitem{ps} V. P\'erez-Abreu and N. Sakuma, Free generalized gamma convolutions, \emph{Electron. Commun. Probab.} \textbf{13} (2008), 526-539.
+
+\bibitem{renyi} A. R\'enyi, On the theory of order statistics, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{4} (1953), 191-231.
+
+\bibitem{stanley} R.P. Stanley, Two enumerative results on cycles of permutations, \emph{European J. Combin.} \textbf{32} (2011), 937-943.
+
+\bibitem{ta} B.Q. Ta and C. Pham Van, A probabilistic proof of Euler's formula for $\zeta(2n)$, \emph{Math. Rep.} \textbf{21} (2019), 61-65.
+
+\bibitem{vdn} D.V. Voiculescu, K.J. Dykema and A. Nica, Free random variables, AMS (1992).
+
+\bibitem{zagier} D. Zagier, On the distribution of the number of cycles of elements in symmetric groups, \emph{Nieuw Arch. Wisk.} (4) \textbf{13} (1995), 489-495.
+
+\end{thebibliography}
+\end{document}
